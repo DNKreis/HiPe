@@ -66,7 +66,7 @@ and 9102 (Prometheus, when enabled), and needs MongoDB 8 and Redis 8.
 
 ## Development
 
-Requirements: Node.js 24, Docker (for MongoDB and Redis, and for the integration tests).
+Requirements: Node.js 26, Docker (for MongoDB and Redis, and for the integration tests).
 
 ```bash
 npm ci

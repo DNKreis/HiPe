@@ -20,7 +20,7 @@ HiPe is one Node.js process that serves an Express API and the built React UI on
 
 | Path | Contents |
 |---|---|
-| `backend/` | API and jobs. Node.js 24 runs the TypeScript sources directly (type stripping, ESM): no build step. |
+| `backend/` | API and jobs. Node.js 26 runs the TypeScript sources directly (type stripping, ESM): no build step. |
 | `frontend/` | React 19 UI, built by Vite and served by the backend. |
 | `shared/` | Constants, zod schemas, settings registry, IP utilities: imported by both sides as `@hipe/shared`. |
 | `crowdsec-relay/` | Optional relay deployed next to a CrowdSec LAPI: writes allowlists through `cscli` (the LAPI cannot). Own image, no dependency. |

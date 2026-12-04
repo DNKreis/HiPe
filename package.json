@@ -1,6 +1,6 @@
 {
   "name": "hipe",
-  "version": "2.12.0",
+  "version": "2.13.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "workspaces": [
@@ -22,7 +22,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "dependencies": {
-    "ip-num": "^1.5.2"
+    "ip-num": "^1.6.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

@@ -5,7 +5,7 @@
 # The first two stages run on the build machine's platform: they only produce JavaScript and static files (no native
 # module), so a multi-platform build does not emulate npm and Vite.
 
-ARG NODE_IMAGE=node:24.22-alpine
+ARG NODE_IMAGE=node:26.14-alpine
 
 # --- Web UI ---
 FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS frontend
