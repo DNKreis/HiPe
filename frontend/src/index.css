@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/shadcn.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens. Components only use these (through the Tailwind colours below), never raw colours. */
+@theme inline {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  /* Lists and states */
+  --color-allow: var(--allow);
+  --color-allow-soft: var(--allow-soft);
+  --color-block: var(--block);
+  --color-block-soft: var(--block-soft);
+  --color-watch: var(--watch);
+  --color-watch-soft: var(--watch-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 1.75);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #f5f6f8;
+  --foreground: #14171c;
+  --card: #ffffff;
+  --card-foreground: #14171c;
+  --popover: #ffffff;
+  --popover-foreground: #14171c;
+  --primary: #1f4fd1;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e7edfb;
+  --secondary: #eef0f3;
+  --secondary-foreground: #14171c;
+  --muted: #eef0f3;
+  --muted-foreground: #566070;
+  --accent: #eef0f3;
+  --accent-foreground: #14171c;
+  --destructive: #ad2a1f;
+  --border: #dfe3e8;
+  --input: #dfe3e8;
+  --ring: #1f4fd1;
+  --allow: #1d6b47;
+  --allow-soft: #e2f2e9;
+  --block: #ad2a1f;
+  --block-soft: #fbe5e2;
+  --watch: #7a5200;
+  --watch-soft: #f8edd3;
+  --neutral: #566070;
+  --neutral-soft: #eceef1;
+}
+
+.dark {
+  --background: #0e1014;
+  --foreground: #e7eaef;
+  --card: #15181e;
+  --card-foreground: #e7eaef;
+  --popover: #1b1f26;
+  --popover-foreground: #e7eaef;
+  --primary: #82a6ff;
+  --primary-foreground: #0e1014;
+  --primary-soft: #1a2644;
+  --secondary: #1b1f26;
+  --secondary-foreground: #e7eaef;
+  --muted: #1b1f26;
+  --muted-foreground: #9aa3b1;
+  --accent: #1b1f26;
+  --accent-foreground: #e7eaef;
+  --destructive: #ff8f86;
+  --border: #262b34;
+  --input: #2e343e;
+  --ring: #82a6ff;
+  --allow: #72d4a4;
+  --allow-soft: #14302a;
+  --block: #ff8f86;
+  --block-soft: #3a1c1b;
+  --watch: #f2c45c;
+  --watch-soft: #362b12;
+  --neutral: #9aa3b1;
+  --neutral-soft: #21252d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

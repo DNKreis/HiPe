@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/*.test.ts
+backend/test
+.git
+.github
+.claude
+docs
+infra
+*.md
+.env
+*.log

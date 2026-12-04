@@ -1,0 +1,37 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommitsDisabled", "helpers:pinGitHubActionDigestsToSemver"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "customManagers": [
+    {
+      "description": "Images started by the integration tests (testcontainers)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^backend/test/containers\\.ts$/"],
+      "matchStrings": ["Container\\('(?<depName>[a-z0-9./-]+):(?<currentValue>[^']+)'\\)"],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One PR a week for everything that is not a major update",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "groupName": "non-major dependencies"
+    },
+    {
+      "description": "Node.js: LTS (even) majors only, same for the image and the CI",
+      "matchPackageNames": ["node"],
+      "allowedVersions": "/^\\d*[02468](\\.|-|$)/",
+      "groupName": "Node.js"
+    },
+    {
+      "description": "MongoDB and Redis move together in compose and in the test containers",
+      "matchPackageNames": ["mongo", "redis"],
+      "groupName": "MongoDB and Redis images"
+    }
+  ]
+}

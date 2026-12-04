@@ -1,0 +1,14 @@
+# Development services only: MongoDB and Redis on localhost, no authentication, nothing kept between runs.
+#   docker compose -f infra/docker-compose.dev.yml up -d
+#   cp backend/.env.example backend/.env, then: npm run dev:backend
+#   npm run dev:frontend    (Vite on http://localhost:5173, /api proxied to the backend)
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "127.0.0.1:6379:6379"

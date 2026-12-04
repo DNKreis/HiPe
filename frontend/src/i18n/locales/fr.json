@@ -1,0 +1,1464 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "create": "Créer",
+    "edit": "Modifier",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "never": "jamais",
+    "optional": "facultatif",
+    "actions": "Actions",
+    "adminOnly": "Réservé aux administrateurs."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "overview": "Vue d'ensemble",
+    "ips": "Adresses IP",
+    "threatFeeds": "Sources de menaces",
+    "crowdsec": "CrowdSec",
+    "denials": "Accès refusés",
+    "access": "Accès",
+    "settings": "Paramètres",
+    "journal": "Journal d'audit",
+    "version": "Version {{version}}",
+    "releaseNotes": "Notes de version",
+    "geoip": "Listes GeoIP"
+  },
+  "account": {
+    "menu": "Menu du compte",
+    "changePassword": "Changer le mot de passe",
+    "signOut": "Se déconnecter",
+    "signedInByProxy": "Connexion gérée par le reverse proxy",
+    "theme": "Thème",
+    "themes": {
+      "system": "Suivre le système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "language": "Langue",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordsDiffer": "Les deux mots de passe diffèrent.",
+    "minLength": "Au moins {{count}} caractères.",
+    "passwordChanged": "Mot de passe changé. Les autres sessions sont fermées.",
+    "roles": {
+      "viewer": "Lecteur",
+      "operator": "Opérateur",
+      "admin": "Administrateur"
+    },
+    "sources": {
+      "local": "Locale",
+      "oidc": "OIDC",
+      "proxy": "Proxy"
+    }
+  },
+  "auth": {
+    "unreachable": "HiPe ne répond pas.",
+    "login": {
+      "title": "Connexion",
+      "username": "Identifiant",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "oidc": "Se connecter avec {{label}}",
+      "orLocal": "ou avec un compte local",
+      "failed": "La connexion a échoué."
+    },
+    "setup": {
+      "title": "Premier lancement : créer le compte administrateur",
+      "intro": "Le code de configuration figure dans les journaux du serveur HiPe (événement setup_code). Il prouve l'accès au serveur et ne sert qu'une fois.",
+      "code": "Code de configuration",
+      "submit": "Créer le compte et se connecter",
+      "submitting": "Création…",
+      "threatFeeds": "Ajouter les sources de menaces recommandées",
+      "threatFeedsHint": "Listes publiques d'adresses malveillantes (abuse.ch, blocklist.de, FireHOL, Spamhaus…), importées en liste noire. Modifiables ensuite dans Sources de menaces ; sans elles, HiPe ne fait aucune requête sortante."
+    }
+  },
+  "errors": {
+    "generic": "Une erreur est survenue.",
+    "network": "HiPe ne répond pas : vérifier la connexion.",
+    "auth": {
+      "required": "La session a expiré : se reconnecter.",
+      "forbidden": "Ce rôle ne permet pas cette action.",
+      "cross_site": "Requête refusée : elle ne vient pas de HiPe.",
+      "invalid_login": "Identifiant ou mot de passe incorrect.",
+      "too_many_attempts": "Trop de tentatives : réessayer dans quelques minutes.",
+      "wrong_password": "Mot de passe actuel incorrect.",
+      "invalid_setup_code": "Code de configuration incorrect ou expiré (voir les journaux).",
+      "no_role": "Aucun groupe de ce compte ne donne accès à HiPe.",
+      "account_conflict": "Un compte local porte déjà ce nom : un administrateur doit le supprimer avant.",
+      "account_disabled": "Ce compte est désactivé.",
+      "oidc_state_mismatch": "La connexion a été lancée depuis un autre onglet ou navigateur : recommencer.",
+      "oidc_expired": "La connexion a pris trop de temps : recommencer.",
+      "oidc_unavailable": "Le fournisseur d'identité ne répond pas.",
+      "oidc_failed": "La réponse du fournisseur d'identité n'a pas pu être vérifiée.",
+      "oidc_no_username": "Le fournisseur d'identité n'a pas transmis d'identifiant valide.",
+      "oidc_refused": "Le fournisseur d'identité a refusé la connexion."
+    },
+    "user": {
+      "duplicate": "Ce nom de compte existe déjà.",
+      "last_admin": "Il faut garder au moins un administrateur actif.",
+      "self": "Un compte ne peut pas se supprimer lui-même.",
+      "not_local": "Ce compte se connecte via un fournisseur externe : il n'a pas de mot de passe."
+    },
+    "credential": {
+      "already_revoked": "Cet identifiant est déjà révoqué."
+    },
+    "ip": {
+      "duplicate": "Cette entrée existe déjà.",
+      "not_found": "Entrée introuvable.",
+      "invalid_value": "Adresse IP ou CIDR invalide.",
+      "bulk_selection_too_large": "Sélection trop grande (voir Paramètres › Système) : affiner la recherche."
+    },
+    "request": {
+      "validation_failed": "Valeurs invalides.",
+      "rate_limited": "Trop de requêtes : réessayer plus tard."
+    },
+    "threat_feed": {
+      "duplicate_name": "Une source porte déjà ce nom.",
+      "not_found": "Source introuvable.",
+      "not_in_catalog": "Cette source ne fait pas partie du catalogue.",
+      "unsupported": "Cette source nécessite une version plus récente de HiPe."
+    },
+    "metrics": {
+      "invalid_port": "Port invalide (1024 à 65535, différent du port de l'application).",
+      "locked_by_operator": "Export verrouillé par l'opérateur (HIPE_METRICS_PORT=0)."
+    },
+    "job": {
+      "already_running": "Cette tâche est déjà en cours."
+    },
+    "settings": {
+      "locked_by_env": "Ce réglage est défini par l'environnement."
+    },
+    "forward_auth_denial": {
+      "not_found": "Adresse refusée introuvable."
+    },
+    "geoip": {
+      "not_ready": "Listes GeoIP pas encore synchronisées.",
+      "invalid_expression": "Expression GeoIP invalide.",
+      "unknown_country": "Code pays inconnu.",
+      "unknown_group": "Groupe GeoIP inconnu.",
+      "ipinfo_token_refused": "Token IPinfo refusé.",
+      "ipinfo_token_missing": "Saisir le token IPinfo pour activer l'add-on."
+    },
+    "crowdsec": {
+      "no_relay": "Aucun relais d'allowlist n'est configuré pour cette instance.",
+      "allowlist_console_managed": "Cette allowlist est gérée depuis la console CrowdSec : modifiez-la là-bas.",
+      "range_too_broad": "Plage trop large.",
+      "instance_inactive": "L'instance est inactive."
+    }
+  },
+  "form": {
+    "required": "Champ obligatoire.",
+    "tooShort": "Au moins {{count}} caractères.",
+    "tooLong": "Trop long.",
+    "tooSmall": "Valeur trop petite.",
+    "tooBig": "Valeur trop grande.",
+    "invalid": "Valeur invalide."
+  },
+  "ips": {
+    "count_one": "{{count}} entrée",
+    "count_other": "{{count}} entrées",
+    "add": "Ajouter une entrée",
+    "search": "IP ou CIDR, ex. 198.51.100.7",
+    "searchLabel": "Rechercher une IP ou un CIDR",
+    "resetFilters": "Réinitialiser les filtres",
+    "all": "Toutes",
+    "allMasc": "Tous",
+    "filters": {
+      "list": "Liste",
+      "source": "Source",
+      "category": "Catégorie",
+      "version": "Version",
+      "status": "Statut",
+      "sort": "Tri"
+    },
+    "sorts": {
+      "newest": "Plus récentes",
+      "oldest": "Plus anciennes",
+      "ip_asc": "IP croissante",
+      "ip_desc": "IP décroissante"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "activePlural": "Actives",
+      "inactivePlural": "Inactives"
+    },
+    "lists": {
+      "whitelist": "Liste blanche",
+      "blacklist": "Liste noire",
+      "greylist": "Liste grise"
+    },
+    "sources": {
+      "manual": "Manuel",
+      "script": "Script",
+      "external_feed": "Flux de menaces"
+    },
+    "categories": {
+      "malware": "Malware",
+      "botnet": "Botnet",
+      "scanner": "Scanner",
+      "spam": "Spam",
+      "brute_force": "Force brute",
+      "tor_exit": "Sortie Tor",
+      "other": "Autre"
+    },
+    "columns": {
+      "select": "Sélectionner",
+      "selectPage": "Tout sélectionner sur la page",
+      "cidr": "CIDR",
+      "list": "Liste",
+      "source": "Source",
+      "categories": "Catégories",
+      "expires": "Expiration",
+      "status": "Statut"
+    },
+    "permanent": "Permanente",
+    "expired": "Expirée",
+    "empty": "Aucune entrée.",
+    "emptyFiltered": "Aucune entrée ne correspond aux filtres.",
+    "wholeSpace": "Tout l'espace d'adresses",
+    "wholeSpaceHint": "Cette entrée couvre toutes les adresses {{version}} : vérifier que c'est voulu.",
+    "pagination": {
+      "range": "{{from}}–{{to}} sur {{total}}",
+      "perPage": "{{count}} par page",
+      "page": "Page {{page}} / {{pages}}",
+      "previous": "Page précédente",
+      "next": "Page suivante"
+    },
+    "bulk": {
+      "selected_one": "{{count}} entrée sélectionnée",
+      "selected_other": "{{count}} entrées sélectionnées",
+      "selectAll": "Sélectionner les {{count}} résultats",
+      "allSelected": "Les {{count}} résultats sont sélectionnés",
+      "changeList": "Changer de liste",
+      "categories": "Catégories",
+      "categoriesTitle": "Catégories de {{count}} entrées",
+      "modes": {
+        "add": "Ajouter",
+        "remove": "Retirer",
+        "replace": "Remplacer par"
+      },
+      "apply": "Appliquer",
+      "deleteTitle_one": "Supprimer {{count}} entrée ?",
+      "deleteTitle_other": "Supprimer {{count}} entrées ?",
+      "deleteText": "La suppression est définitive ; l'historique garde une trace de chaque entrée.",
+      "done": "{{modified}} modifiée(s), {{unchanged}} inchangée(s).",
+      "promoted": "{{count}} entrée(s) de flux passée(s) en manuel.",
+      "deleted": "{{count}} entrée(s) supprimée(s).",
+      "enable": "Activer",
+      "disable": "Désactiver"
+    },
+    "dialog": {
+      "createTitle": "Nouvelle entrée",
+      "close": "Fermer la fiche",
+      "tabs": {
+        "details": "Détails",
+        "history": "Historique",
+        "origins": "Origines"
+      },
+      "value": "Adresse IP ou CIDR",
+      "valueHint": "Une adresse seule devient un /32 (IPv4) ou un /128 (IPv6).",
+      "list": "Liste",
+      "source": "Source",
+      "active": "Active",
+      "status": "Statut",
+      "categories": "Catégories",
+      "expires": "Expiration",
+      "expiresHint": "Vide : permanente.",
+      "quick": {
+        "h1": "+1 h",
+        "h24": "+24 h",
+        "d7": "+7 j",
+        "d30": "+30 j",
+        "permanent": "Permanente"
+      },
+      "notes": "Notes",
+      "addedBy": "Ajoutée par",
+      "createdAt": "Créée le",
+      "range": "Plage",
+      "feedWarning": "Entrée importée par un flux : la modifier la fait passer en manuel, sans expiration (simplement l'activer ou la désactiver ne change rien).",
+      "readOnly": "Lecture seule : le rôle opérateur ou administrateur permet de modifier les entrées.",
+      "deleteTitle": "Supprimer {{cidr}} ?",
+      "deleteText": "La suppression est définitive ; l'historique garde une trace.",
+      "noHistory": "Aucun historique.",
+      "noOrigins": "Aucune origine : entrée gérée manuellement ou par une tâche HiPe.",
+      "originsIntro": "Entrée gérée par un connecteur : elle disparaît à la fin de la dernière décision.",
+      "originUntil": "Fin de la décision : {{date}}",
+      "history": {
+        "create": "Création",
+        "update": "Modification",
+        "delete": "Suppression"
+      }
+    },
+    "toggle": {
+      "enable": "Activer {{cidr}}",
+      "disable": "Désactiver {{cidr}}"
+    }
+  },
+  "access": {
+    "subtitle": "Les personnes se connectent avec un compte ; les machines avec un identifiant API.",
+    "tabs": {
+      "credentials": "Identifiants API",
+      "users": "Utilisateurs"
+    },
+    "newCredential": "Créer un identifiant",
+    "newUser": "Ajouter un utilisateur",
+    "rowMenu": "Actions pour {{name}}",
+    "credentials": {
+      "columns": {
+        "name": "Nom",
+        "scopes": "Droits",
+        "expires": "Expiration",
+        "lastUsed": "Dernière utilisation",
+        "state": "État"
+      },
+      "empty": "Aucun identifiant API.",
+      "secretNote": "Le secret n'est affiché qu'une fois, à la création. Seule une empreinte est conservée.",
+      "createdBy": "créé par {{name}}",
+      "states": {
+        "active": "Actif",
+        "expired": "Expiré",
+        "revoked": "Révoqué"
+      },
+      "revoke": "Révoquer",
+      "revokeTitle": "Révoquer « {{name}} » ?",
+      "revokeText": "Le jeton cesse de fonctionner immédiatement. La révocation est définitive.",
+      "dialog": {
+        "title": "Nouvel identifiant API",
+        "name": "Nom",
+        "namePlaceholder": "pare-feu-site-a",
+        "scopes": "Droits",
+        "scopesRequired": "Choisir au moins un droit.",
+        "groups": {
+          "ips": "Adresses IP",
+          "integrations": "Intégrations"
+        },
+        "expiry": "Expiration",
+        "expiries": {
+          "never": "Jamais",
+          "d30": "30 jours",
+          "d90": "90 jours",
+          "d365": "1 an"
+        },
+        "secretTitle": "Identifiant « {{name}} » créé",
+        "secretWarning": "Copier ce secret maintenant : il ne sera plus affiché.",
+        "secret": "Secret",
+        "usage": "À envoyer dans l'en-tête Authorization: Bearer … (ou x-api-key).",
+        "feedUrls": "Adresses du flux pour le pare-feu",
+        "feedHeader": "Avec authentification (bearer, ou basic auth avec le secret comme mot de passe) :",
+        "feedInUrl": "Secret dans l'adresse, pour les pare-feu sans authentification :",
+        "done": "Terminé"
+      },
+      "revokedTitle": "Identifiants révoqués",
+      "revokedBy": "révoqué par {{name}} {{when}}",
+      "purge": "Purger",
+      "purgeTitle_one": "Supprimer l'identifiant révoqué ?",
+      "purgeTitle_other": "Supprimer les {{count}} identifiants révoqués ?",
+      "purgeText": "Ils disparaissent définitivement de cette liste. Le journal conserve leurs noms et leurs actions."
+    },
+    "scopes": {
+      "ips:read": "Lire les entrées et l'historique",
+      "ips:write": "Créer, modifier et supprimer des entrées",
+      "lookup": "Vérifier une IP",
+      "feed:read": "Flux pour pare-feu · secret accepté dans l'adresse",
+      "geoip:read": "Listes GeoIP par pays · secret accepté dans l'adresse",
+      "metrics:scrape": "Métriques Prometheus"
+    },
+    "users": {
+      "columns": {
+        "user": "Utilisateur",
+        "role": "Rôle",
+        "source": "Connexion",
+        "lastLogin": "Dernière connexion",
+        "state": "État"
+      },
+      "states": {
+        "active": "Actif",
+        "disabled": "Désactivé"
+      },
+      "you": "vous",
+      "legend": {
+        "viewer": "consulte tout, ne modifie rien.",
+        "operator": "gère les adresses IP, bannit et débloque.",
+        "admin": "accès, sources, CrowdSec et paramètres."
+      },
+      "edit": "Modifier",
+      "resetPassword": "Réinitialiser le mot de passe",
+      "disable": "Désactiver",
+      "enable": "Réactiver",
+      "deleteTitle": "Supprimer le compte {{name}} ?",
+      "deleteText": "Son nom reste dans l'historique des actions qu'il a faites.",
+      "externalRole": "Rôle donné par les groupes du fournisseur, à chaque connexion.",
+      "dialog": {
+        "createTitle": "Nouvel utilisateur",
+        "editTitle": "Compte {{name}}",
+        "passwordTitle": "Nouveau mot de passe pour {{name}}",
+        "passwordNote": "Toutes ses sessions sont fermées.",
+        "username": "Identifiant",
+        "displayName": "Nom affiché",
+        "role": "Rôle",
+        "password": "Mot de passe"
+      }
+    }
+  },
+  "feeds": {
+    "subtitle_one": "{{count}} source, {{active}} active",
+    "subtitle_other": "{{count}} sources, {{active}} actives",
+    "intro": "Listes publiques d'adresses malveillantes, importées périodiquement dans la liste choisie. Une adresse qui disparaît de sa source expire d'elle-même.",
+    "add": "Ajouter une source",
+    "syncAll": "Synchroniser tout",
+    "syncing": "Synchronisation…",
+    "columns": {
+      "name": "Source",
+      "list": "Liste",
+      "category": "Catégorie",
+      "format": "Format",
+      "lastSync": "Dernière synchronisation",
+      "state": "État"
+    },
+    "formats": {
+      "plain": "Une IP ou un CIDR par ligne",
+      "urlHost": "Une URL par ligne (l'hôte IP est extrait)"
+    },
+    "formatShort": {
+      "plain": "IP / CIDR",
+      "urlHost": "URL"
+    },
+    "states": {
+      "active": "Active",
+      "inactive": "Désactivée"
+    },
+    "never": "Jamais synchronisée",
+    "summary": "+{{created}} créées · {{refreshed}} rafraîchies",
+    "skipped": "{{count}} ignorées",
+    "failed": "Échec : {{error}}",
+    "empty": "Aucune source : en ajouter depuis le catalogue ou ajouter une source personnalisée.",
+    "menu": {
+      "sync": "Synchroniser maintenant",
+      "edit": "Modifier",
+      "enable": "Activer",
+      "disable": "Désactiver"
+    },
+    "bulk": {
+      "selected_one": "{{count}} source sélectionnée",
+      "selected_other": "{{count}} sources sélectionnées",
+      "enable": "Activer",
+      "disable": "Désactiver"
+    },
+    "deleteTitle": "Supprimer la source « {{name}} » ?",
+    "deleteText": "Les adresses déjà importées restent jusqu'à leur expiration.",
+    "syncDone": "Synchronisation terminée : {{created}} entrée(s) créée(s).",
+    "syncSourceDone": "« {{name}} » : {{created}} créée(s), {{refreshed}} rafraîchie(s).",
+    "syncFailed": "Échec de « {{name}} » : {{error}}",
+    "dialog": {
+      "createTitle": "Nouvelle source",
+      "editTitle": "Source « {{name}} »",
+      "name": "Nom",
+      "nameHint": "Identifiant stable, visible dans les notes et les journaux. Non modifiable ensuite.",
+      "url": "Adresse du flux",
+      "format": "Format",
+      "commentPrefix": "Préfixe de commentaire",
+      "commentPrefixHint": "Les lignes qui commencent par ce préfixe sont ignorées.",
+      "list": "Liste cible",
+      "category": "Catégorie",
+      "active": "Active (incluse dans les synchronisations)"
+    },
+    "syncSource": "Synchroniser {{name}} maintenant",
+    "catalog": {
+      "button": "Catalogue",
+      "title": "Catalogue de sources",
+      "intro": "Sources prêtes à l'emploi. Une source déjà ajoutée n'est jamais modifiée sans action ici : quand le catalogue change ses réglages, elle est signalée « Mise à jour disponible ».",
+      "origin": {
+        "builtin": "Catalogue intégré à HiPe.",
+        "file": "Catalogue fourni par l'opérateur (HIPE_THREAT_FEEDS_FILE).",
+        "remote": "Catalogue téléchargé depuis {{url}}, {{when}}."
+      },
+      "remoteError": "Catalogue distant illisible ({{error}}) : catalogue intégré affiché à la place.",
+      "refresh": "Recharger le catalogue",
+      "selectAll": "Tout sélectionner",
+      "status": {
+        "available": "Disponible",
+        "installed": "Déjà ajoutée",
+        "update": "Mise à jour disponible",
+        "unsupported": "Version plus récente requise"
+      },
+      "apply_one": "Appliquer ({{count}})",
+      "apply_other": "Appliquer ({{count}})",
+      "applying": "Application…",
+      "applied": "Catalogue : {{created}} source(s) ajoutée(s), {{updated}} mise(s) à jour.",
+      "loading": "Chargement du catalogue…",
+      "unsupportedHint": "Nécessite une version plus récente de HiPe : {{reason}}",
+      "revision": "Révision du {{date}}."
+    }
+  },
+  "crowdsec": {
+    "subtitle": "{{count}} instance(s), {{active}} active(s). Sans instance active, HiPe fonctionne seul.",
+    "vaultMissing": "Coffre de secrets indisponible : définir HIPE_SECRET_PASSPHRASE (ou HIPE_SECRET_PASSPHRASE_FILE) et redémarrer HiPe pour enregistrer des identifiants CrowdSec.",
+    "tabs": {
+      "decisions": "Décisions",
+      "instances": "Instances",
+      "allowlists": "Allowlists"
+    },
+    "addInstance": "Ajouter une instance",
+    "ban": "Bannir…",
+    "errors": {
+      "invalid_url": "URL invalide",
+      "blocked_address": "Adresse refusée (hôte privé non autorisé ou plage interdite)",
+      "dns_error": "Résolution DNS impossible",
+      "tls_error": "Erreur TLS (certificat ou protocole)",
+      "timeout": "Délai dépassé",
+      "connection_refused": "Connexion refusée",
+      "response_too_large": "Réponse trop volumineuse",
+      "network_error": "Erreur réseau",
+      "auth_failed": "Identifiants refusés par la LAPI",
+      "http_error": "Réponse inattendue de la LAPI",
+      "vault_unavailable": "Coffre de secrets indisponible",
+      "no_machine_credentials": "Aucun compte machine configuré",
+      "no_bouncer_key": "Aucune clé de bouncer configurée",
+      "no_relay": "Aucun relais d'allowlist configuré",
+      "relay_failed": "Le relais a échoué (voir ses journaux)",
+      "allowlist_not_found": "Cette allowlist n'existe pas sur l'instance",
+      "allowlist_exists": "Cette allowlist existe déjà",
+      "list_not_allowed": "Le relais refuse de modifier cette allowlist (RELAY_ALLOWED_LISTS)"
+    },
+    "durations": {
+      "h1": "1 heure",
+      "h6": "6 heures",
+      "h24": "24 heures",
+      "d7": "7 jours",
+      "d30": "30 jours",
+      "none": "Sans expiration"
+    },
+    "instances": {
+      "empty": "Aucune instance. En ajouter une pour importer ses décisions et piloter ses bans depuis HiPe.",
+      "columns": {
+        "name": "Instance",
+        "state": "État",
+        "flows": "Flux",
+        "lastSync": "Dernière synchronisation"
+      },
+      "credentials": "Clé bouncer : {{bouncer}} · Compte machine : {{machine}}",
+      "yes": "oui",
+      "no": "non",
+      "states": {
+        "inactive": "Inactive",
+        "error": "Erreur",
+        "active": "Active",
+        "pending": "En attente"
+      },
+      "flows": {
+        "import": "Import des décisions",
+        "whitelist": "Nettoyage whitelist",
+        "none": "Aucun",
+        "relay": "Allowlists (relais)"
+      },
+      "never": "Jamais",
+      "summary": "+{{created}} créées · {{refreshed}} rafraîchies · {{removed}} retirées",
+      "whitelistDeleted": "{{count}} nettoyées (whitelist)",
+      "whitelistPending": "{{count}} en attente (whitelist)",
+      "capped": "{{count}} au-delà du plafond",
+      "test": {
+        "lapi": "LAPI : {{state}}",
+        "reachable": "joignable",
+        "unreachable": "injoignable",
+        "bouncer": "Bouncer : {{state}}",
+        "machine": "Machine : {{state}}",
+        "ok": "OK",
+        "failed": "refusé",
+        "error": "erreur",
+        "relay": "Relais : {{state}}",
+        "relayVersion": "cscli {{version}}"
+      },
+      "menu": {
+        "edit": "Modifier",
+        "enable": "Activer",
+        "disable": "Désactiver"
+      },
+      "deleteTitle": "Supprimer l'instance « {{name}} » ?",
+      "deleteText": "Seule la configuration est supprimée. Les entrées déjà importées expirent avec leurs décisions ; les décisions restent actives côté CrowdSec.",
+      "dialog": {
+        "createTitle": "Nouvelle instance CrowdSec",
+        "editTitle": "Instance « {{name}} »",
+        "connection": "Connexion",
+        "name": "Nom",
+        "url": "Adresse de la LAPI",
+        "urlHint": "Une adresse privée (RFC 1918, loopback) doit d'abord être autorisée dans Paramètres › Intégrations.",
+        "allowHttp": "Autoriser http (non chiffré)",
+        "allowHttpWarning": "La clé de bouncer et le mot de passe circuleront en clair sur le réseau.",
+        "tlsVerify": "Vérifier le certificat TLS",
+        "tlsWarning": "Sans vérification, la connexion est exposée à une interception. Préférer une CA personnalisée.",
+        "ca": "Certificat CA personnalisé (PEM)",
+        "credentials": "Identifiants",
+        "defined": "Définie",
+        "definedMasc": "Défini",
+        "keep": "Laisser vide pour conserver",
+        "bouncerKey": "Clé de bouncer",
+        "bouncerHint": "Requise : source du flux de décisions.",
+        "clearBouncer": "Retirer la clé enregistrée",
+        "machine": "Compte machine",
+        "machineId": "Identifiant",
+        "machinePassword": "Mot de passe",
+        "machineHint": "Nécessaire pour bannir, débloquer et supprimer les décisions sur les IP whitelistées.",
+        "machinePair": "L'identifiant et le mot de passe du compte machine vont ensemble.",
+        "clearMachine": "Retirer le compte enregistré",
+        "sync": "Synchronisation",
+        "importDecisions": "Importer les décisions dans la liste noire",
+        "importHint": "Les entrées expirent avec la décision.",
+        "syncWhitelist": "Supprimer les décisions sur les IP de la liste blanche",
+        "syncWhitelistHint": "Nécessite un compte machine. La liste blanche HiPe reste la référence.",
+        "origins": "Origines importées",
+        "originsHint": "Séparées par des virgules. « CAPI » et « lists » (communauté) ne sont pas importées par défaut.",
+        "poll": "Intervalle (s)",
+        "minDuration": "Durée minimale (s)",
+        "maxPerCycle": "Maximum par cycle",
+        "mapping": "Scénario → catégorie",
+        "mappingHint": "Une correspondance par ligne : « scénario = catégorie ». Sans règle, la catégorie est déduite du nom du scénario.",
+        "mappingInvalid": "Ligne invalide : « {{line}} » (catégories : {{categories}})",
+        "active": "Instance active",
+        "activeHint": "Inactive : aucune synchronisation, aucun appel réseau. Tester la connexion avant d'activer.",
+        "relay": "Relais d'allowlist",
+        "relayIntro": "La LAPI permet seulement de lire les allowlists. Pour les modifier depuis HiPe, déployez le relais hipe-crowdsec-relay à côté de la LAPI. Sans relais, l'onglet Allowlists reste en lecture seule (compte machine requis).",
+        "relayUrl": "Adresse du relais",
+        "relayUrlHint": "Même règle que la LAPI pour les adresses privées. Le relais utilise les réglages TLS ci-dessus (vérification, CA).",
+        "relayHttpWarning": "Le jeton du relais circulera en clair sur le réseau.",
+        "relayToken": "Jeton du relais",
+        "relayTokenHint": "La valeur de RELAY_TOKEN du relais (32 caractères au moins).",
+        "relayTokenShort": "Le jeton doit compter au moins 32 caractères.",
+        "clearRelay": "Retirer le jeton enregistré",
+        "allowlistName": "Allowlist gérée",
+        "allowlistNameHint": "Allowlist proposée par défaut pour les ajouts depuis HiPe.",
+        "allowlistNameInvalid": "Lettres, chiffres, « . », « _ » et « - » seulement (64 au plus)."
+      },
+      "syncInactive": "Activer l'instance pour la synchroniser",
+      "syncing": "En cours…",
+      "actions": {
+        "test": "Tester",
+        "sync": "Synchroniser"
+      }
+    },
+    "decisions": {
+      "search": "Rechercher une IP ou un scénario",
+      "instance": "Instance",
+      "allInstances": "Toutes",
+      "allOrigins": "Toutes les origines",
+      "refresh": "Actualiser",
+      "empty": "Aucune décision active.",
+      "columns": {
+        "target": "Cible",
+        "instance": "Instance",
+        "scenario": "Scénario",
+        "origin": "Origine",
+        "expires": "Expiration",
+        "hipe": "HiPe"
+      },
+      "range": "plage",
+      "inBlacklist": "liste noire",
+      "whitelisted": "liste blanche",
+      "unblock": "Débloquer",
+      "readFailed": "{{name}} : lecture impossible ({{error}})",
+      "truncated": "{{name}} : liste tronquée (limite atteinte), affiner la recherche",
+      "total_one": "{{count}} décision",
+      "total_other": "{{count}} décisions"
+    },
+    "allowlists": {
+      "search": "Rechercher une IP, une liste ou un commentaire",
+      "list": "Allowlist",
+      "allLists": "Toutes",
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "empty": "Aucune entrée dans les allowlists.",
+      "never": "Jamais",
+      "console": "console",
+      "coveredByWhitelist": "couverte (liste blanche)",
+      "consoleHint": "Liste gérée depuis la console CrowdSec : à modifier là-bas.",
+      "noRelayHint": "Aucun relais configuré pour cette instance : lecture seule.",
+      "readFailed": "{{name}} : lecture des allowlists impossible ({{error}})",
+      "readOnly": "Lecture seule pour {{names}} : configurez un relais dans la fiche de l'instance pour modifier les allowlists.",
+      "managedMissing": "L'allowlist « {{list}} » n'existe pas encore sur {{name}}.",
+      "createManaged": "Créer",
+      "total_one": "{{count}} entrée",
+      "total_other": "{{count}} entrées",
+      "columns": {
+        "value": "Entrée",
+        "list": "Allowlist",
+        "comment": "Commentaire",
+        "expires": "Expiration"
+      },
+      "removeDialog": {
+        "title": "Retirer {{value}} ?",
+        "intro": "L'entrée quitte l'allowlist « {{list}} » de {{instance}}. CrowdSec pourra de nouveau détecter et bannir cette adresse.",
+        "alsoHipe": "Retirer aussi de la liste blanche HiPe",
+        "alsoHipeHint": "Sinon HiPe continue d'autoriser l'adresse et supprime les décisions CrowdSec qui la visent.",
+        "coveredWarning": "Une entrée plus large de la liste blanche HiPe couvre cette adresse : HiPe continuera de l'autoriser. Modifiez-la dans Adresses IP si besoin.",
+        "submit": "Retirer",
+        "done": "Entrée retirée de l'allowlist.",
+        "hipeRemoved": "Entrée de la liste blanche HiPe supprimée.",
+        "banHint": "L'adresse n'est pas légitime ? Bannissez-la dans HiPe et sur les instances actives.",
+        "ban": "Bannir cette adresse"
+      },
+      "addDialog": {
+        "title": "Ajouter à une allowlist",
+        "instance": "Instance",
+        "allowlist": "Allowlist",
+        "value": "IP ou CIDR",
+        "duration": "Expiration",
+        "comment": "Commentaire",
+        "note": "CrowdSec ignore les adresses de l'allowlist : aucune décision ne sera prise contre elles. Plages plus larges que /16 (IPv4) ou /32 (IPv6) refusées.",
+        "submit": "Ajouter",
+        "done": "{{value}} ajoutée à « {{list}} »."
+      }
+    },
+    "banDialog": {
+      "title": "Bannir une IP ou un CIDR",
+      "target": "Cible",
+      "duration": "Durée",
+      "category": "Catégorie",
+      "reason": "Motif",
+      "note": "Le ban est ajouté à la liste noire HiPe puis appliqué sur toutes les instances actives.",
+      "submit": "Bannir",
+      "done": "Ban appliqué. Expire le {{date}}.",
+      "partial": "Ban appliqué partiellement. Expire le {{date}}.",
+      "created": "HiPe : entrée créée",
+      "extended": "HiPe : entrée prolongée",
+      "existing": "HiPe : entrée déjà en place"
+    },
+    "unblockDialog": {
+      "title": "Débloquer {{target}}",
+      "intro": "Retire l'entrée de liste noire HiPe et supprime les décisions exactes sur toutes les instances actives.",
+      "includeRanges": "Supprimer aussi les décisions de plage qui englobent cette cible",
+      "coveringWarning": "Une plage englobante existe : elle bloque toute la plage, pas seulement cette IP.",
+      "whitelist": "Mettre en liste blanche temporairement (empêche un nouveau ban immédiat)",
+      "whitelistWarning": "Une IP en liste blanche est autorisée par le forward-auth : elle aura accès aux services protégés pendant cette durée.",
+      "submit": "Débloquer",
+      "done": "Déblocage effectué.",
+      "partial": "Déblocage partiel.",
+      "removed": "HiPe : entrée de liste noire retirée",
+      "nothing": "HiPe : aucune entrée de liste noire",
+      "whitelistedUntil": "en liste blanche jusqu'au {{date}}",
+      "stillCovered": "Toujours bloquée par l'entrée plus large {{cidr}}.",
+      "instanceDetail": "{{deleted}} décision(s) supprimée(s)",
+      "rangesKept": "{{count}} plage(s) englobante(s) conservée(s)"
+    },
+    "networkMoved": "Les hôtes privés que les instances peuvent joindre se règlent dans Paramètres › Intégrations.",
+    "created": "Instance « {{name}} » ajoutée. La tester, puis l'activer.",
+    "createdActive": "Instance « {{name}} » ajoutée et activée : sa première synchronisation démarre."
+  },
+  "denials": {
+    "subtitle_one": "Adresses refusées par le forward-auth · conservées {{count}} jour après leur dernier refus",
+    "subtitle_other": "Adresses refusées par le forward-auth · conservées {{count}} jours après leur dernier refus",
+    "subtitleForever": "Adresses refusées par le forward-auth · conservées sans limite",
+    "search": "IP, CIDR ou préfixe",
+    "searchLabel": "Rechercher une adresse refusée",
+    "filters": {
+      "period": "Refusées",
+      "reason": "Raison",
+      "sort": "Tri",
+      "all": "Toutes"
+    },
+    "periods": {
+      "24h": "sur 24 h",
+      "7d": "sur 7 jours",
+      "30d": "sur 30 jours",
+      "all": "depuis toujours"
+    },
+    "sorts": {
+      "lastSeen": "Plus récentes",
+      "attempts": "Plus de tentatives"
+    },
+    "reasons": {
+      "unknown": "Inconnue",
+      "inactive": "Entrée inactive",
+      "blacklist": "Blacklist",
+      "greylist": "Greylist"
+    },
+    "columns": {
+      "address": "Adresse",
+      "attempts": "Tentatives",
+      "reason": "Dernière raison",
+      "hosts": "Hôtes ciblés",
+      "last": "Dernière tentative",
+      "when": "Date",
+      "request": "Requête",
+      "userAgent": "User agent"
+    },
+    "matched": "couverte par {{cidr}}",
+    "since": "première {{when}}",
+    "moreHosts": "+{{count}}",
+    "empty": "Aucune adresse refusée pour ces filtres.",
+    "count_one": "{{count}} adresse",
+    "count_other": "{{count}} adresses",
+    "rowMenu": "Actions pour {{ip}}",
+    "actions": {
+      "detail": "Détails et requêtes",
+      "lookup": "Vérifier / ajouter à une liste…",
+      "forget": "Oublier"
+    },
+    "forgetTitle": "Oublier {{ip}} ?",
+    "forgetText": "Ses tentatives sont retirées du journal. Elle reviendra à son prochain refus.",
+    "forgotten": "{{ip}} oubliée.",
+    "clear": "Vider le journal",
+    "clearTitle": "Vider le journal des accès refusés ?",
+    "clearText": "Toutes les adresses refusées et leurs tentatives sont supprimées. Les compteurs forward-auth de la vue d'ensemble sont conservés.",
+    "cleared": "Journal vidé.",
+    "disabled": "L'enregistrement est désactivé : les nouveaux refus ne sont pas ajoutés à ce journal.",
+    "disabledLink": "Paramètres › Système",
+    "detail": {
+      "summary_one": "{{count}} requête refusée · première {{first}} · dernière {{last}}",
+      "summary_other": "{{count}} requêtes refusées · première {{first}} · dernière {{last}}",
+      "reasons": "Raisons",
+      "entry": "Entrée qui la couvre",
+      "noEntry": "Aucune (adresse inconnue)",
+      "recent_one": "Dernière requête refusée",
+      "recent_other": "{{count}} dernières requêtes refusées",
+      "headersHint": "L'hôte, le chemin et la méthode viennent des en-têtes X-Forwarded-Host, X-Forwarded-Uri et X-Forwarded-Method du proxy (X-Original-URI et X-Original-Method avec nginx)."
+    },
+    "listedNow": "Dans les listes aujourd'hui : {{cidr}}"
+  },
+  "settings": {
+    "subtitle": "Appliqués à chaud sur toutes les instances de HiPe. Chaque modification est tracée dans le journal d'audit.",
+    "prometheus": {
+      "title": "Export Prometheus",
+      "intro": "Expose les métriques de HiPe (requêtes, décisions du forward-auth, flux de menaces, supernet, CrowdSec) sur un port dédié, aux détenteurs d'un identifiant API avec le droit metrics:scrape. Désactivé par défaut : aucun port n'est ouvert avant l'activation.",
+      "states": {
+        "locked": "Verrouillé par l'opérateur",
+        "error": "Erreur",
+        "listening": "En écoute",
+        "off": "Désactivé"
+      },
+      "locked": "Export désactivé par l'opérateur (HIPE_METRICS_PORT=0). Retirer cette variable et redémarrer HiPe pour pouvoir l'activer ici.",
+      "portInUse": "Le port {{port}} est déjà utilisé : en choisir un autre.",
+      "listenFailed": "Impossible d'ouvrir le port {{port}}.",
+      "enable": "Activer l'export",
+      "disable": "Désactiver l'export",
+      "enabled": "Export activé.",
+      "disabled": "Export désactivé.",
+      "port": "Port",
+      "savePort": "Enregistrer le port",
+      "portSaved": "Port enregistré.",
+      "facts": {
+        "listening": "Écoute",
+        "startedAt": "Démarré",
+        "lastScrape": "Dernier scrape",
+        "scrapes": "Scrapes servis",
+        "no": "non",
+        "onPort": "port {{port}}"
+      },
+      "perInstance": "Le dernier scrape et le compteur sont propres à l'instance de HiPe qui répond (remis à zéro au redémarrage).",
+      "credentials_zero": "Aucun identifiant API avec le droit metrics:scrape : Prometheus sera refusé.",
+      "credentials_one": "{{count}} identifiant API actif avec le droit metrics:scrape.",
+      "credentials_other": "{{count}} identifiants API actifs avec le droit metrics:scrape.",
+      "manageCredentials": "Gérer les identifiants",
+      "config": "Configuration Prometheus",
+      "configIntro": "Placer le secret dans un fichier lisible par Prometheus, plutôt que dans la configuration, puis ajouter :",
+      "network": "Le port des métriques est distinct du port de l'application et n'est pas servi par le reverse proxy public : en restreindre l'accès réseau à la source de scrape."
+    },
+    "groups": {
+      "integrations": {
+        "title": "Intégrations"
+      },
+      "geoip": {
+        "title": "GeoIP"
+      },
+      "maintenance": {
+        "title": "Maintenance"
+      },
+      "system": {
+        "title": "Système"
+      }
+    },
+    "items": {
+      "jobs": {
+        "threatFeedsSchedule": {
+          "label": "Synchronisation",
+          "hint": "Télécharge les sources actives et met à jour la liste choisie."
+        },
+        "supernetSchedule": {
+          "label": "Planification",
+          "hint": "Regroupe les blocs adjacents d'une même liste en un bloc parent exact."
+        },
+        "retentionSchedule": {
+          "label": "Planification de la purge",
+          "hint": "Applique les durées ci-dessous."
+        },
+        "threatFeedsTtlHours": {
+          "label": "Durée de vie des entrées importées",
+          "hint": "Une entrée qui n'est plus dans sa source expire après ce délai."
+        },
+        "crowdsecFullResyncSeconds": {
+          "label": "Resynchronisation complète",
+          "hint": "Réconciliation complète périodique, en plus du flux continu."
+        },
+        "geoipSchedule": {
+          "label": "Planification",
+          "hint": "Télécharge les fichiers de délégation des cinq registres (environ 50 Mo), sauf s'ils n'ont pas changé. Désactivé par défaut : aucune requête sortante avant l'activation."
+        }
+      },
+      "retention": {
+        "humanDays": {
+          "label": "Historique · actions humaines",
+          "hint": "Utilisateurs et identifiants API."
+        },
+        "automatedDays": {
+          "label": "Historique · actions automatiques",
+          "hint": "Connecteurs CrowdSec, supernet, flux."
+        },
+        "auditDays": {
+          "label": "Journal d'audit",
+          "hint": "Accès, paramètres, actions d'administration."
+        },
+        "jobReportsDays": {
+          "label": "Rapports d'exécution des tâches",
+          "hint": "Détail de chaque supernet et synchronisation."
+        },
+        "forwardAuthDenialsDays": {
+          "label": "Adresses refusées",
+          "hint": "Une adresse quitte le journal des accès refusés quand elle n'a plus été refusée pendant ce délai."
+        }
+      },
+      "network": {
+        "allowedPrivateHosts": {
+          "label": "Hôtes, IP et plages",
+          "hint": "Adresses privées (RFC 1918, loopback, CGNAT, ULA) que les instances CrowdSec et les sources de menaces peuvent joindre : noms d'hôte, IP ou CIDR. Les métadonnées cloud, link-local et plages réservées restent interdites ; une plage plus large que /8 (IPv4) ou /16 (IPv6) est refusée. « Utilisée par » indique quelle instance ou source joint un hôte grâce à chaque entrée."
+        },
+        "threatFeedCatalogUrl": {
+          "label": "Catalogue de sources",
+          "hint": "Adresse HTTPS d'un fichier catalogue, relue au plus une fois par heure, à l'ouverture du catalogue. Par défaut : le catalogue maintenu sur github.com/DNKreis/hipe-threat-feeds. Vide : seulement la copie intégrée à HiPe, sans requête sortante. Les sources déjà ajoutées ne changent jamais sans validation. Ignoré si HIPE_THREAT_FEEDS_FILE est défini."
+        }
+      },
+      "performance": {
+        "lookupCacheTtlSeconds": {
+          "label": "Cache des vérifications d'IP",
+          "hint": "Invalidé à chaque modification."
+        },
+        "bulkMaxEntries": {
+          "label": "Modification en masse",
+          "hint": "Nombre maximal d'entrées par opération."
+        },
+        "firewallFeedMaxLines": {
+          "label": "Flux pare-feu",
+          "hint": "Lignes maximum par page."
+        }
+      },
+      "observability": {
+        "logLevel": {
+          "label": "Niveau de log",
+          "hint": "« Débogage » trace aussi chaque accès autorisé du forward-auth."
+        },
+        "forwardAuthDenialLog": {
+          "label": "Journal des accès refusés",
+          "hint": "Enregistre les adresses refusées par le forward-auth : tentatives, raisons, hôtes et chemins ciblés."
+        }
+      },
+      "geoip": {
+        "groups": {
+          "label": "Groupes",
+          "hint": "Nom : lettres minuscules, chiffres et _. Les groupes intégrés (continents, eu_members) ne sont pas modifiables."
+        }
+      }
+    },
+    "units": {
+      "seconds": "secondes",
+      "hours": "heures",
+      "days": "jours",
+      "entries": "entrées",
+      "lines": "lignes"
+    },
+    "levels": {
+      "error": "Erreurs",
+      "warn": "Avertissements",
+      "info": "Info",
+      "debug": "Débogage",
+      "fatal": "Fatal",
+      "trace": "Trace",
+      "silent": "Silencieux"
+    },
+    "cron": {
+      "enabled": "Activée",
+      "presets": {
+        "h1": "Toutes les heures",
+        "h6": "Toutes les 6 h",
+        "h12": "Toutes les 12 h",
+        "d1": "Chaque jour"
+      },
+      "custom": "Expression cron",
+      "disabled": "Non planifiée : exécution manuelle seulement."
+    },
+    "unlimited": "Illimité",
+    "on": "Activé",
+    "off": "Désactivé",
+    "lockedByEnv": "Défini par l'environnement · {{env}}",
+    "resetDefault": "Valeur par défaut ({{value}})",
+    "savedBy": "Modifié par {{name}}, {{when}}",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "invalidCron": "Expression cron invalide (5 champs : minute heure jour mois jour-de-semaine).",
+    "hosts": {
+      "entry": "Entrée",
+      "kind": "Type",
+      "usedBy": "Utilisée par",
+      "unused": "Aucune",
+      "empty": "Aucun hôte privé autorisé.",
+      "kinds": {
+        "host": "Nom d'hôte",
+        "ip": "Adresse IP",
+        "cidr": "Plage CIDR"
+      },
+      "add": "Ajouter",
+      "placeholder": "nom d'hôte, IP ou CIDR, ex. 192.168.10.0/24",
+      "remove": "Retirer {{entry}}",
+      "duplicate": "Déjà dans la liste."
+    },
+    "jobs": {
+      "runNow": "Lancer maintenant",
+      "running": "En cours…",
+      "done": "Exécution terminée.",
+      "lastOk": "Dernière exécution {{when}} : OK",
+      "lastFailed": "Dernière exécution {{when}} : échec",
+      "never": "Jamais exécutée"
+    },
+    "invalidHttpsUrl": "Adresse HTTPS invalide.",
+    "geoipGroups": {
+      "name": "Nom",
+      "expression": "Expression",
+      "countries": "Pays",
+      "empty": "Aucun groupe personnalisé.",
+      "add": "Ajouter un groupe",
+      "remove": "Supprimer le groupe {{name}}",
+      "builtin": "Groupes intégrés : {{names}}."
+    },
+    "geoipTooManyGroups": "100 groupes au plus.",
+    "sections": {
+      "threatFeeds": {
+        "title": "Sources de menaces",
+        "intro": ""
+      },
+      "crowdsec": {
+        "title": "CrowdSec",
+        "intro": ""
+      },
+      "privateHosts": {
+        "title": "Hôtes privés autorisés",
+        "intro": ""
+      },
+      "geoipDownload": {
+        "title": "Téléchargement",
+        "intro": ""
+      },
+      "geoipGroups": {
+        "title": "Groupes nommés",
+        "intro": "Servis à /api/v1/geoip/groups/<nom>. Une expression joint des codes pays par + ou , (union) et - (exclusion), de gauche à droite ; ALL : tous les pays, @nom : un groupe."
+      },
+      "supernet": {
+        "title": "Fusion des plages (supernet)",
+        "intro": ""
+      },
+      "retention": {
+        "title": "Purge et conservation",
+        "intro": "Durée de conservation des historiques ; 0 : illimitée. La purge applique ces durées selon sa planification."
+      },
+      "logging": {
+        "title": "Journalisation",
+        "intro": ""
+      },
+      "limits": {
+        "title": "Limites",
+        "intro": ""
+      }
+    }
+  },
+  "overview": {
+    "refreshed": "Actualisé automatiquement · {{when}}",
+    "lookup": {
+      "label": "Vérifier une IP",
+      "placeholder": "ex. 198.51.100.7",
+      "submit": "Vérifier",
+      "none": "{{ip}} : aucune entrée ne la couvre (refusée par le forward-auth).",
+      "match": "{{ip}} est couverte par {{cidr}}",
+      "open": "Ouvrir l'entrée",
+      "allowed": "Autorisée par le forward-auth",
+      "refused": "Refusée par le forward-auth",
+      "expires": "expire {{when}}",
+      "idle": "Saisir une adresse IPv4 ou IPv6, puis Entrée. La carte reste ouverte pour la vérification suivante.",
+      "addTitle": "L'ajouter",
+      "add": "Ajouter",
+      "addedNote": "Ajoutée depuis la vérification de la vue d'ensemble",
+      "added": "{{cidr}} ajoutée à la liste « {{list}} ».",
+      "again": "Nouvelle recherche"
+    },
+    "attention": "À traiter",
+    "attentionItems": {
+      "feed_failing": "La source « {{name}} » échoue : {{error}}",
+      "credential_expiring": "L'identifiant API « {{name}} » expire {{when}}.",
+      "crowdsec_error": "L'instance CrowdSec « {{name}} » est en erreur : {{error}}",
+      "job_failed": "La dernière exécution de la tâche « {{name}} » a échoué : {{error}}"
+    },
+    "attentionLinks": {
+      "feed_failing": "Voir les sources",
+      "credential_expiring": "Voir les accès",
+      "crowdsec_error": "Voir CrowdSec",
+      "job_failed": "Voir la tâche"
+    },
+    "entries_one": "entrée",
+    "entries_other": "entrées",
+    "addressesV4_one": "IPv4 · {{value}} adresse",
+    "addressesV4_other": "IPv4 · {{value}} adresses",
+    "addressesV6_one": "IPv6 · {{value}} adresse",
+    "addressesV6_other": "IPv6 · {{value}} adresses",
+    "blocksV6": "IPv6 · {{value}} × /64",
+    "versionEntries_one": "{{count}} entrée {{version}}",
+    "versionEntries_other": "{{count}} entrées {{version}}",
+    "exactV6": "{{entries}} · ≈ {{value}} adresses",
+    "expiring": "{{count}} expirent dans les 24 h",
+    "forwardAuth": "Forward-auth · 24 h",
+    "forwardAuthDetail": "{{allowed}} autorisés · {{denied}} refusés",
+    "chartTitle": "Refus du forward-auth, par heure",
+    "chartSubtitle": "24 dernières heures · pic : {{peak}} refus",
+    "chartEmpty": "Aucun refus sur les 24 dernières heures.",
+    "chartBar": "{{hour}} : {{denied}} refus, {{allowed}} autorisés",
+    "topDenials": {
+      "title": "Adresses les plus refusées · 24 h",
+      "all": "Voir le journal",
+      "empty": "Aucune adresse refusée sur les 24 dernières heures.",
+      "attempts_one": "{{value}} tentative",
+      "attempts_other": "{{value}} tentatives"
+    },
+    "operations": "Tâches et connecteurs",
+    "columns": {
+      "name": "Tâche",
+      "state": "État",
+      "last": "Dernière exécution",
+      "next": "Prochaine"
+    },
+    "jobs": {
+      "supernet": "Fusion des plages (supernet)",
+      "threat-feeds": "Flux de menaces",
+      "retention": "Purge des journaux",
+      "geoip": "Listes GeoIP"
+    },
+    "states": {
+      "ok": "OK",
+      "failed": "Échec",
+      "running": "En cours",
+      "never": "Jamais exécutée",
+      "unreachable": "Injoignable",
+      "error": "Erreur",
+      "inactive": "Inactive",
+      "continuous": "en continu",
+      "manualOnly": "manuelle seulement"
+    },
+    "run": "Exécuter",
+    "sync": "Synchroniser",
+    "ran": "Tâche « {{name}} » exécutée."
+  },
+  "journal": {
+    "subtitle": "Actions d'administration et exécutions des tâches. Conservation réglable dans Paramètres › Maintenance.",
+    "tabs": {
+      "audit": "Journal d'audit",
+      "reports": "Rapports d'exécution"
+    },
+    "filters": {
+      "area": "Domaine",
+      "actor": "Auteur",
+      "all": "Tous"
+    },
+    "areas": {
+      "auth": "Connexion",
+      "user": "Comptes",
+      "credential": "Identifiants API",
+      "settings": "Paramètres",
+      "threat_feed": "Sources de menaces",
+      "crowdsec": "CrowdSec",
+      "maintenance": "Maintenance",
+      "metrics": "Métriques",
+      "secrets": "Secrets",
+      "forward_auth_denial": "Accès refusés"
+    },
+    "columns": {
+      "when": "Date",
+      "actor": "Auteur",
+      "action": "Action",
+      "target": "Cible",
+      "fields": "Champs"
+    },
+    "empty": "Aucun événement.",
+    "kinds": {
+      "root": "clé root",
+      "user": "compte",
+      "credential": "identifiant API",
+      "job": "tâche",
+      "connector": "connecteur"
+    },
+    "reports": {
+      "job": "Tâche",
+      "columns": {
+        "job": "Tâche",
+        "trigger": "Déclenchement",
+        "started": "Début",
+        "duration": "Durée",
+        "status": "Résultat",
+        "summary": "Résumé"
+      },
+      "triggers": {
+        "schedule": "Planifié",
+        "manual": "Manuel"
+      },
+      "ok": "Réussi",
+      "failed": "Échec",
+      "empty": "Aucun rapport.",
+      "open": "Voir le détail",
+      "detailTitle": "{{job}} · {{date}}",
+      "by": "par {{actor}}",
+      "noLines": "Aucune ligne détaillée.",
+      "summaries": {
+        "supernet": "{{mergesApplied}} fusion(s), {{entriesRemoved}} entrée(s) absorbée(s)",
+        "threat-feeds": "{{totalCreated}} entrée(s) créée(s)",
+        "retention": "{{total}} enregistrement(s) supprimé(s)",
+        "geoip": "{{countries}} pays"
+      }
+    }
+  },
+  "settingsTransfer": {
+    "export": "Exporter",
+    "import": "Importer…",
+    "imported": "Importé : {{applied}} réglage(s) appliqué(s).",
+    "importedSkipped": "{{count}} ignoré(s) car définis par l'environnement : {{keys}}.",
+    "invalidFile": "Ce fichier n'est pas un export de réglages HiPe.",
+    "tab": "Import / export",
+    "intro": "Les valeurs enregistrées depuis cette page, dans un fichier JSON : une sauvegarde, ou une copie pour une autre instance. Un import s'applique en entier ou pas du tout ; les paramètres imposés par l'environnement sont ignorés."
+  },
+  "geoip": {
+    "subtitle_one": "{{count}} pays · synchronisées {{when}}",
+    "subtitle_other": "{{count}} pays · synchronisées {{when}}",
+    "notReady": "Pas encore synchronisées : les listes répondent 503.",
+    "intro": "Plages d'adresses par pays, tirées des fichiers de délégation des registres Internet régionaux (le pays où un bloc est enregistré) et, si elles sont activées, des bases gratuites IPinfo, IPLocate et IP2Location (le pays où les adresses sont utilisées) ; quand les sources se contredisent, le pays qui a le plus de points l'emporte. Ces listes sont servies en texte, une plage par ligne, et ne créent aucune entrée.",
+    "sync": {
+      "title": "Synchronisation",
+      "hint": "Les listes sont reconstruites par la tâche « Listes GeoIP », à planifier dans",
+      "schedule": "Paramètres › GeoIP.",
+      "last": "Dernière synchronisation {{when}}."
+    },
+    "builder": {
+      "title": "Adresse d'une liste",
+      "expression": "Expression",
+      "countries_one": "{{count}} pays.",
+      "countries_other": "{{count}} pays.",
+      "syntax": "Ex. FR, FR+BE+NL, ALL-RU-CN, @europe-RU.",
+      "family": "Versions IP",
+      "url": "Adresse de la liste",
+      "auth": "Identifiant API avec le droit geoip:read : bearer, ou basic auth avec le secret comme mot de passe. Pour un pare-feu sans authentification : {{path}}."
+    },
+    "families": {
+      "all": "IPv4 et IPv6",
+      "4": "IPv4 seulement",
+      "6": "IPv6 seulement"
+    },
+    "groups": {
+      "title": "Groupes",
+      "edit": "Modifier les groupes",
+      "name": "Groupe",
+      "expression": "Expression",
+      "countries": "Pays",
+      "builtin": "intégré",
+      "use": "Utiliser dans l'adresse"
+    },
+    "countries": {
+      "title": "Pays",
+      "search": "Rechercher un pays",
+      "country": "Pays",
+      "continent": "Continent",
+      "v4Addresses": "Adresses IPv4",
+      "v4Cidrs": "Plages IPv4",
+      "v6Cidrs": "Plages IPv6",
+      "none": "Aucun pays ne correspond.",
+      "disputed": "Contestées",
+      "disputedHint": "Adresses IPv4 pour lesquelles au moins une source indiquait un autre pays (mise en minorité)"
+    },
+    "continents": {
+      "africa": "Afrique",
+      "americas": "Amériques",
+      "asia": "Asie",
+      "europe": "Europe",
+      "oceania": "Océanie"
+    },
+    "ipinfo": {
+      "short": "Base gratuite d'IPinfo, mise à jour chaque jour : situe les adresses là où elles sont utilisées (5 points par défaut, le plus). Données fournies par IPinfo sous licence CC BY-SA 4.0.",
+      "details": {
+        "precision": "Plus précise que les registres pour les blocs transférés, loués ou utilisés hors de leur pays d'enregistrement.",
+        "download": "Fichier ipinfo_lite.csv.gz (environ 26 Mo), téléchargé seulement s'il a changé (empreinte SHA-256 publiée par IPinfo). IPinfo limite à 10 téléchargements par jour.",
+        "size": "Les listes deviennent plus longues (par exemple 150 000 lignes pour FR au lieu de 4 000) : vérifier la limite d'entrées du pare-feu avec l'onglet Tester.",
+        "licence": "Licence CC BY-SA 4.0 : citer IPinfo (HiPe le fait dans l'onglet Listes et dans l'en-tête X-HiPe-GeoIP-Attribution des listes) ; les listes transmises à d'autres restent sous cette licence.",
+        "token": "Le token d'un compte IPinfo gratuit est vérifié auprès d'IPinfo, puis chiffré dans le coffre de secrets ; il n'est plus jamais affiché."
+      },
+      "title": "IPinfo Lite"
+    },
+    "tabs": {
+      "lists": "Listes",
+      "sources": "Sources",
+      "test": "Tester"
+    },
+    "sources": {
+      "enabled": "Activée",
+      "disabled": "Désactivée",
+      "file": "{{records}} plages, {{size}}",
+      "notInDataset": "Absent des listes en vigueur",
+      "none": "Aucune source activée : la synchronisation échouera tant qu'aucune n'est réactivée.",
+      "megabytes_one": "{{count}} Mo",
+      "megabytes_other": "{{count}} Mo",
+      "fetched": "téléchargé {{when}}",
+      "tabs": {
+        "overview": "Vue d'ensemble et points",
+        "rir": "Registres"
+      }
+    },
+    "rir": {
+      "title": "Registres Internet régionaux (RIR)",
+      "default": "Source par défaut",
+      "toggle": "Utiliser les registres",
+      "names": {
+        "afrinic": "AFRINIC (Afrique)",
+        "apnic": "APNIC (Asie-Pacifique)",
+        "arin": "ARIN (Amérique du Nord)",
+        "lacnic": "LACNIC (Amérique latine)",
+        "ripencc": "RIPE NCC (Europe, Moyen-Orient)"
+      },
+      "short": "Fichiers de délégation officiels des cinq registres, publiés chaque jour, gratuits et sans compte : le pays où un bloc est enregistré. Source par défaut ; avec des add-ons activés, elle vote avec eux (2 points par défaut)."
+    },
+    "test": {
+      "lookup": {
+        "title": "Pays d'une adresse",
+        "ip": "Adresse IP",
+        "submit": "Chercher",
+        "none": "Dans aucune liste (non allouée, réservée ou privée).",
+        "votes": "Ce que dit chaque source",
+        "points_one": "{{count}} point",
+        "points_other": "{{count}} points",
+        "kept": "retenu",
+        "outvoted": "mis en minorité",
+        "noCountry": "Aucun pays"
+      },
+      "preview": {
+        "title": "Aperçu d'une liste",
+        "hint": "Nombre de lignes et taille d'une liste avant de la donner à un pare-feu (certains limitent le nombre d'entrées).",
+        "submit": "Calculer",
+        "running": "Calcul…",
+        "result_one": "{{countries}} pays · {{lines}} lignes · {{size}} Ko",
+        "result_other": "{{countries}} pays · {{lines}} lignes · {{size}} Ko"
+      },
+      "examples": {
+        "title": "Exemples de configuration",
+        "hint": "Identifiant API avec le droit geoip:read (Accès › Identifiants API). Remplacer $TOKEN / <token> par son secret.",
+        "urlTable": "pfSense / OPNsense (alias « URL Table », sans authentification)"
+      }
+    },
+    "flag": {
+      "mixed": "Plusieurs pays"
+    },
+    "attribution": "Données d'adresses IP fournies par",
+    "points": {
+      "title": "Points des sources",
+      "intro": "Quand des sources se contredisent sur une adresse, chacune donne ses points au pays qu'elle indique et le pays qui en a le plus l'emporte. Par défaut, deux sources d'accord l'emportent sur n'importe quelle source seule. Appliqué à la prochaine synchronisation ; changer les points ne retélécharge rien.",
+      "source": "Source",
+      "kind": "Situe les adresses",
+      "points": "Points",
+      "pointsOf": "Points de {{name}}",
+      "agreement": "Retenu",
+      "agreementHint": "Part des adresses IPv4 situées par cette source dont le pays est retenu dans les listes (dernière synchronisation)",
+      "save": "Enregistrer les points",
+      "saved": "Points enregistrés : appliqués à la prochaine synchronisation.",
+      "range": "De {{min}} à {{max}}.",
+      "tie": "En cas d'égalité, l'ordre du tableau départage (IPinfo d'abord).",
+      "kinds": {
+        "ipinfo": "Lieu d'usage, chaque jour",
+        "iplocate": "Lieu d'usage, chaque jour",
+        "ip2location": "Lieu d'usage, chaque mois",
+        "rir": "Lieu d'enregistrement, chaque jour"
+      }
+    },
+    "addon": {
+      "optional": "Optionnel",
+      "vaultMissing": "Coffre de secrets indisponible : définir HIPE_SECRET_PASSPHRASE (ou HIPE_SECRET_PASSPHRASE_FILE) et redémarrer HiPe pour enregistrer le token {{name}}.",
+      "token": "Token {{name}}",
+      "tokenStored": "Token enregistré (saisir pour le remplacer)",
+      "enable": "Activer",
+      "replace": "Remplacer le token",
+      "saved": "{{name}} activé : utilisé à la prochaine synchronisation.",
+      "test": "Tester le token",
+      "testOk": "Token accepté par {{name}}.",
+      "testFailed": "Token refusé.",
+      "disable": "Désactiver",
+      "disabledNow": "{{name}} désactivé : la prochaine synchronisation s'en passe.",
+      "remove": "Supprimer l'add-on",
+      "removeTitle": "Supprimer l'add-on {{name}} ?",
+      "removeText": "Le token et les données téléchargées sont effacés. Les listes gardent les données {{name}} jusqu'à la prochaine synchronisation.",
+      "removed": "Add-on {{name}} supprimé.",
+      "more": "En savoir plus",
+      "less": "Masquer les détails",
+      "tokenSet": "Token enregistré"
+    },
+    "ip2location": {
+      "title": "IP2Location LITE",
+      "short": "Base gratuite LITE (DB1, pays) d'IP2Location, publiée chaque mois : situe les adresses là où elles sont utilisées, au /24 près (3 points par défaut). Nécessite un compte IP2Location gratuit.",
+      "details": {
+        "precision": "Précise au /24 en IPv4 (édition LITE), mise à jour une fois par mois : un bon troisième avis entre IPinfo ou IPLocate et les registres.",
+        "format": "HiPe télécharge le CSV IPv6 (DB1LITECSVIPV6, environ 12 Mo compressé) : un seul fichier pour l'IPv4 et l'IPv6, lu au fil de l'eau. Les formats BIN et MMDB demandent un lecteur, les fichiers CIDR un téléchargement par version d'IP.",
+        "download": "IP2Location demande un téléchargement par mois (les comptes qui téléchargent trop souvent sont désactivés) : HiPe garde ce qu'il a lu et ne retélécharge que le mois suivant, à partir du 3. Changer de token retélécharge à la prochaine synchronisation.",
+        "licence": "Licence CC BY-SA 4.0 : HiPe affiche la mention demandée par IP2Location dans l'onglet Listes et dans l'en-tête X-HiPe-GeoIP-Attribution des listes.",
+        "token": "Le token de téléchargement (compte IP2Location › Download) est vérifié auprès d'IP2Location sans télécharger le fichier, puis chiffré dans le coffre de secrets ; il n'est plus jamais affiché."
+      }
+    },
+    "iplocate": {
+      "title": "IPLocate",
+      "toggle": "Utiliser IPLocate",
+      "short": "Base gratuite « IP to Country » d'IPLocate.io, publiée chaque jour sur GitHub, sans compte : situe les adresses là où elles sont utilisées (4 points par défaut). Données fournies par IPLocate.io sous licence CC BY-SA 4.0.",
+      "details": {
+        "precision": "Même nature de données qu'IPinfo (pays d'usage), d'un autre fournisseur : avec les deux activées, elles se confirment ou se départagent.",
+        "download": "Fichier ip-to-country.csv.zip (environ 9 Mo), téléchargé seulement s'il a changé : son empreinte SHA-256 est d'abord lue dans le pointeur Git LFS du dépôt.",
+        "size": "Les listes deviennent plus longues qu'avec les registres seuls : vérifier la limite d'entrées du pare-feu avec l'onglet Tester.",
+        "licence": "Licence CC BY-SA 4.0 : citer IPLocate.io (HiPe le fait dans l'onglet Listes et dans l'en-tête X-HiPe-GeoIP-Attribution des listes)."
+      }
+    },
+    "refresh": {
+      "title": "Fichiers des sources",
+      "intro": "Chaque registre et chaque add-on est un fichier à part, rafraîchi par la tâche GeoIP, ou ici un par un : le fichier est vérifié auprès de son fournisseur et téléchargé seulement s'il a changé (IP2Location : téléchargé), les autres sont relus depuis leur dernier téléchargement, puis les listes sont reconstruites. Pour rester dans ce que les fournisseurs autorisent, un rafraîchissement impose une pause, et les fournisseurs qui limitent les téléchargements (mis en avant) ont aussi un quota.",
+      "file": "Fichier",
+      "lastDownload": "Dernier téléchargement",
+      "ranges": "Plages",
+      "limits": "Limites",
+      "action": "Rafraîchir",
+      "ariaLabel": "Rafraîchir {{name}}",
+      "running": "Rafraîchissement…",
+      "downloaded": "Téléchargé, listes reconstruites.",
+      "upToDate": "Déjà à jour : rien téléchargé.",
+      "disabled": "Source désactivée",
+      "nextAt": "De nouveau possible le {{when}}",
+      "again": "de nouveau possible {{when}}",
+      "hint": "Vérifier ce fichier maintenant et le télécharger s'il a changé (puis pause de {{minutes}} min)",
+      "pause": "Pause de {{minutes}} min entre deux rafraîchissements",
+      "quota_one": "{{count}} téléchargement utilisé sur {{max}} ({{period}})",
+      "quota_other": "{{count}} téléchargements utilisés sur {{max}} ({{period}})",
+      "quotaUsed_one": "{{count}} des {{max}} téléchargements autorisés sur {{period}} déjà utilisé.",
+      "quotaUsed_other": "{{count}} des {{max}} téléchargements autorisés sur {{period}} déjà utilisés.",
+      "confirmTitle": "Rafraîchir {{name}} maintenant ?",
+      "limit": {
+        "daily": "Limite : 10 / jour",
+        "monthly": "Limite : 1 / mois"
+      },
+      "limitHint": {
+        "ipinfo": "IPinfo autorise 10 téléchargements par jour et par compte. HiPe ne télécharge le fichier que si son empreinte SHA-256 publiée a changé, et garde 2 téléchargements par jour pour la tâche planifiée.",
+        "ip2location": "IP2Location demande un téléchargement par mois et désactive les comptes qui téléchargent trop souvent. Un rafraîchissement télécharge le fichier quel que soit le mois : à n'utiliser qu'en cas de besoin (au plus une fois par jour, 3 fois sur 30 jours)."
+      },
+      "period": {
+        "hours": "{{count}} h",
+        "days": "{{count}} jours"
+      }
+    }
+  }
+}
