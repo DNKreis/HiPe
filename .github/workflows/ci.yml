@@ -9,8 +9,10 @@ on:
 permissions:
   contents: read
 
+# On a pull request, a new push cancels the run of the previous one. On main, every commit gets its own group, so a
+# later push never cancels the checks of the commit before it (a release tag points at that commit).
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
