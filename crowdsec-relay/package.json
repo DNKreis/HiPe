@@ -1,6 +1,6 @@
 {
   "name": "crowdsec-relay",
-  "version": "2.13.0",
+  "version": "2.13.1",
   "description": "HiPe relay that writes CrowdSec allowlists through cscli",
   "private": true,
   "license": "AGPL-3.0-or-later",
