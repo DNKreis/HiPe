@@ -3,6 +3,7 @@
   "version": "2.13.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
+  "type": "module",
   "workspaces": [
     "backend",
     "frontend",
@@ -17,7 +18,7 @@
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "test": "vitest run",
-    "test:unit": "vitest run --project shared --project backend --project relay",
+    "test:unit": "vitest run --project shared --project backend --project relay --project frontend",
     "test:integration": "vitest run --project integration",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
