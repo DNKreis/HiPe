@@ -233,8 +233,7 @@ export function UnblockDialog({
     }
   }
 
-  const u = (key: string, options?: Record<string, unknown>) =>
-    t(`crowdsec.unblockDialog.${key}` as 'common.save', options);
+  const { t: u } = useTranslation(undefined, { keyPrefix: 'crowdsec.unblockDialog' });
 
   return (
     <Dialog open={target !== null} onOpenChange={(next) => !next && close()}>

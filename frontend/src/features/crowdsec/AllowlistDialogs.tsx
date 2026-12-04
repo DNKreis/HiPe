@@ -35,8 +35,7 @@ export function RemoveAllowlistDialog({
   const [alsoHipe, setAlsoHipe] = useState(true);
   const [result, setResult] = useState<AllowlistActionResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const r = (key: string, options?: Record<string, unknown>) =>
-    t(`crowdsec.allowlists.removeDialog.${key}` as 'common.save', options);
+  const { t: r } = useTranslation(undefined, { keyPrefix: 'crowdsec.allowlists.removeDialog' });
 
   // A new entry opens with the defaults again.
   useEffect(() => {

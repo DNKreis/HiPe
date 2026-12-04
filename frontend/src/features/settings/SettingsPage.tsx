@@ -95,36 +95,38 @@ function Section({ group, states }: { group: SettingGroup; states: SettingState[
 
   return (
     <div className="flex flex-col gap-6">
-      {sectionsOf(group).map((section) => (
-        <section key={section} className="flex flex-col gap-2">
-          <h2 className="text-[15px] font-semibold">{t(`settings.sections.${section}.title`)}</h2>
-          {t(`settings.sections.${section}.intro`) && (
-            <p className="text-[13px] text-muted-foreground">{t(`settings.sections.${section}.intro`)}</p>
-          )}
-          <div className="divide-y rounded-xl border bg-card px-5">
-            {states
-              .filter((state) => SETTINGS[state.key as SettingKey].section === section)
-              .map((state) => {
-                const key = state.key as SettingKey;
-                const draft = drafts[key];
-                const shown = key in drafts ? (draft === null ? state.default : draft) : state.value;
-                return (
-                  <SettingField
-                    key={key}
-                    state={state}
-                    value={shown}
-                    error={errors[key]}
-                    aside={SCHEDULED_JOBS[key] ? <JobRun job={SCHEDULED_JOBS[key]} /> : undefined}
-                    onChange={(value) => {
-                      setMessage(null);
-                      setDrafts((current) => ({ ...current, [key]: value }));
-                    }}
-                  />
-                );
-              })}
-          </div>
-        </section>
-      ))}
+      {sectionsOf(group).map((section) => {
+        // Most sections have no introduction: an empty translation, which i18next returns only with a '' default.
+        const intro = t(`settings.sections.${section}.intro`, { defaultValue: '' });
+        return (
+          <section key={section} className="flex flex-col gap-2">
+            <h2 className="text-[15px] font-semibold">{t(`settings.sections.${section}.title`)}</h2>
+            {intro && <p className="text-[13px] text-muted-foreground">{intro}</p>}
+            <div className="divide-y rounded-xl border bg-card px-5">
+              {states
+                .filter((state) => SETTINGS[state.key as SettingKey].section === section)
+                .map((state) => {
+                  const key = state.key as SettingKey;
+                  const draft = drafts[key];
+                  const shown = key in drafts ? (draft === null ? state.default : draft) : state.value;
+                  return (
+                    <SettingField
+                      key={key}
+                      state={state}
+                      value={shown}
+                      error={errors[key]}
+                      aside={SCHEDULED_JOBS[key] ? <JobRun job={SCHEDULED_JOBS[key]} /> : undefined}
+                      onChange={(value) => {
+                        setMessage(null);
+                        setDrafts((current) => ({ ...current, [key]: value }));
+                      }}
+                    />
+                  );
+                })}
+            </div>
+          </section>
+        );
+      })}
       {/* One save for the whole tab. Always there, disabled until something changes: the page does not grow when
           editing starts. */}
       <div className="flex flex-wrap items-center justify-end gap-3">

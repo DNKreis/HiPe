@@ -11,6 +11,7 @@ import { formatDateTime, formatRelative } from '../../lib/format.ts';
 // Prometheus export: its own state (listener, port), next to the observability settings.
 export default function PrometheusSection() {
   const { t } = useTranslation();
+  const { t: p } = useTranslation(undefined, { keyPrefix: 'settings.prometheus' });
   const { data: status, isPending } = useMetricsStatus();
   const save = useSaveMetricsConfig();
   const [port, setPort] = useState('');
@@ -32,8 +33,6 @@ export default function PrometheusSection() {
     }
   }
 
-  const p = (key: string, options?: Record<string, unknown>) =>
-    t(`settings.prometheus.${key}` as 'common.save', options);
   const enabled = status.config.enabled;
   const state = status.locked
     ? 'locked'
