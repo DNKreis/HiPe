@@ -4,7 +4,7 @@
 #   npm run dev:frontend    (Vite on http://localhost:5173, /api proxied to the backend)
 services:
   mongo:
-    image: mongo:8
+    image: mongo:9
     ports:
       - "127.0.0.1:27017:27017"
 
