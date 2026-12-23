@@ -3,7 +3,7 @@
   "version": "2.13.1",
   "private": true,
   "dependencies": {
-    "ip-num": "^1.6.2",
+    "ip-num": "^1.6.3",
     "zod": "4.6.7"
   },
   "type": "module",
