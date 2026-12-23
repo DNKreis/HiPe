@@ -54,13 +54,18 @@ describe('threat feed catalog', () => {
     expect((await app.request('GET', '/api/v1/threat-feeds')).json.data).toEqual([]);
     const res = await catalog();
     expect(res.status).toBe(200);
-    expect(res.json.data).toMatchObject({ origin: 'builtin', revision: '2026-10-25', url: null, remoteError: null });
+    expect(res.json.data).toMatchObject({ origin: 'builtin', revision: '2026-10-27', url: null, remoteError: null });
     expect(res.json.data.entries.map((e: { name: string }) => e.name)).toEqual([
-      'feodotracker',
-      'urlhaus',
       'blocklist.de',
+      'blocklist.de_ssh',
+      'bruteforceblocker',
+      'abuseipdb_s100_30d',
       'firehol_level1',
       'emerging_threats',
+      'emerging_threats_compromised',
+      'cins_army',
+      'binary_defense',
+      'tor_exits',
       'spamhaus_drop',
     ]);
     expect(new Set(Object.values(await statuses()))).toEqual(new Set(['available']));
@@ -71,9 +76,9 @@ describe('threat feed catalog', () => {
 
   test('adds the chosen sources, flags the changed ones and applies the catalog without touching activation', async () => {
     const applied = await app.request('POST', '/api/v1/threat-feeds/catalog/apply', {
-      body: { names: ['feodotracker', 'spamhaus_drop'] },
+      body: { names: ['blocklist.de', 'spamhaus_drop'] },
     });
-    expect(applied.json.data).toEqual({ created: ['feodotracker', 'spamhaus_drop'], updated: [], unchanged: [] });
+    expect(applied.json.data).toEqual({ created: ['blocklist.de', 'spamhaus_drop'], updated: [], unchanged: [] });
     const sources = (await app.request('GET', '/api/v1/threat-feeds')).json.data;
     expect(sources.find((s: { name: string }) => s.name === 'spamhaus_drop')).toMatchObject({
       url: 'https://www.spamhaus.org/drop/drop.txt',
@@ -81,23 +86,23 @@ describe('threat feed catalog', () => {
       list: 'blacklist',
       active: true,
     });
-    expect(await statuses()).toMatchObject({ feodotracker: 'installed', urlhaus: 'available' });
+    expect(await statuses()).toMatchObject({ 'blocklist.de': 'installed', cins_army: 'available' });
 
     // Changed by an administrator, then disabled: flagged, never changed by the catalog on its own.
-    const feodo = sources.find((s: { name: string }) => s.name === 'feodotracker');
-    await app.request('PUT', `/api/v1/threat-feeds/${feodo._id}`, {
+    const blocklist = sources.find((s: { name: string }) => s.name === 'blocklist.de');
+    await app.request('PUT', `/api/v1/threat-feeds/${blocklist._id}`, {
       body: { url: 'https://mirror.example/ipblocklist.txt', active: false },
     });
-    expect((await statuses()).feodotracker).toBe('update');
+    expect((await statuses())['blocklist.de']).toBe('update');
 
     const again = await app.request('POST', '/api/v1/threat-feeds/catalog/apply', {
-      body: { names: ['feodotracker', 'spamhaus_drop'] },
+      body: { names: ['blocklist.de', 'spamhaus_drop'] },
     });
-    expect(again.json.data).toEqual({ created: [], updated: ['feodotracker'], unchanged: ['spamhaus_drop'] });
+    expect(again.json.data).toEqual({ created: [], updated: ['blocklist.de'], unchanged: ['spamhaus_drop'] });
     const updated = (await app.request('GET', '/api/v1/threat-feeds')).json.data.find(
-      (s: { name: string }) => s.name === 'feodotracker'
+      (s: { name: string }) => s.name === 'blocklist.de'
     );
-    expect(updated).toMatchObject({ url: 'https://feodotracker.abuse.ch/downloads/ipblocklist.txt', active: false });
+    expect(updated).toMatchObject({ url: 'https://lists.blocklist.de/lists/all.txt', active: false });
 
     const audit = (await app.request('GET', '/api/v1/audit?action=threat_feed.catalog')).json.data;
     expect(audit.map((e: { action: string }) => e.action).sort()).toEqual([
@@ -111,7 +116,7 @@ describe('threat feed catalog', () => {
   });
 
   test('a source deleted by an administrator stays deleted', async () => {
-    await app.request('POST', '/api/v1/threat-feeds/catalog/apply', { body: { names: ['urlhaus'] } });
+    await app.request('POST', '/api/v1/threat-feeds/catalog/apply', { body: { names: ['cins_army'] } });
     const [source] = (await app.request('GET', '/api/v1/threat-feeds')).json.data;
     await app.request('DELETE', `/api/v1/threat-feeds/${source._id}`);
     const { prepareFirstRun } = await import('../../src/services/user.service.ts');
@@ -134,14 +139,14 @@ describe('threat feed catalog', () => {
     await app.reset();
     await app.request('GET', '/api/v1/auth/status', { key: null });
     expect((await setup(true)).status).toBe(201);
-    expect((await app.request('GET', '/api/v1/threat-feeds')).json.data).toHaveLength(6);
+    expect((await app.request('GET', '/api/v1/threat-feeds')).json.data).toHaveLength(11);
   });
 
   test('HIPE_INIT_THREAT_FEEDS=default adds the catalog while no account exists', async () => {
     const { prepareFirstRun } = await import('../../src/services/user.service.ts');
     await withEnv({ HIPE_INIT_THREAT_FEEDS: 'default' }, async () => {
       await prepareFirstRun();
-      expect((await app.request('GET', '/api/v1/threat-feeds')).json.data).toHaveLength(6);
+      expect((await app.request('GET', '/api/v1/threat-feeds')).json.data).toHaveLength(11);
     });
   });
 
@@ -183,7 +188,7 @@ describe('threat feed catalog', () => {
     const broken = await app.request('GET', '/api/v1/threat-feeds/catalog?refresh=true');
     expect(broken.json.data).toMatchObject({ origin: 'builtin', url });
     expect(broken.json.data.remoteError).toMatch(/invalid catalog/);
-    expect(broken.json.data.entries).toHaveLength(6);
+    expect(broken.json.data.entries).toHaveLength(11);
 
     // A new structure is published at another path: an instance never reads a version it does not know.
     remote.fetch.mockResolvedValue(JSON.stringify({ ...file, version: 2 }));

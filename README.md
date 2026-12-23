@@ -18,7 +18,7 @@ connectors that fill the lists for you.
   - lookup API for scripts and applications;
   - Prometheus metrics on a separate port.
 - **Connectors**
-  - public threat feeds (Feodo Tracker, URLhaus, Blocklist.de, FireHOL, Emerging Threats, Spamhaus DROP, or your own),
+  - public threat feeds (Blocklist.de, FireHOL, Emerging Threats, AbuseIPDB, CINS Army, Spamhaus DROP, or your own),
     picked from a versioned catalog ([hipe-threat-feeds](https://github.com/DNKreis/hipe-threat-feeds), a bundled copy,
     or your own file or URL) and synchronised on a schedule;
   - GeoIP lists: CIDRs by country, unions and exclusions (`FR+BE+NL`, `ALL-RU-CN`) and groups, from the five
@@ -52,7 +52,7 @@ Open http://localhost:3000 and create the first administrator. For anything beyo
 proxy in front and set `HIPE_PUBLIC_URL` and `HIPE_TRUSTED_PROXIES`.
 
 The image is `ghcr.io/dnkreis/hipe` (amd64 and arm64). It runs as a non-root user, listens on port 3000 (UI and API)
-and 9102 (Prometheus, when enabled), and needs MongoDB 8 and Redis 8.
+and 9102 (Prometheus, when enabled), and needs MongoDB 8 or 9 and Redis 8.
 
 ## Documentation
 
