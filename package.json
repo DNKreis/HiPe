@@ -23,10 +23,10 @@
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "dependencies": {
-    "ip-num": "^1.6.2"
+    "ip-num": "^1.6.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@testcontainers/mongodb": "12.2.3",
     "@testcontainers/redis": "12.2.3",
     "testcontainers": "12.2.3",
