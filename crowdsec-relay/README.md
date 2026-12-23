@@ -8,13 +8,13 @@ HiPe works without it: the **Allowlists** tab then stays read-only (it reads thr
 
 ## What it does
 
-| Route | Body | cscli |
-|---|---|---|
-| `GET /health` | — | none (no authentication, for health checks) |
-| `GET /v1/info` | — | `cscli version` |
-| `POST /v1/allowlists` | `{ name, description? }` | `cscli allowlists create` |
-| `POST /v1/allowlists/:name/add` | `{ values[], expirationSeconds?, comment? }` | `cscli allowlists add` |
-| `POST /v1/allowlists/:name/remove` | `{ values[] }` | `cscli allowlists remove` |
+| Route                              | Body                                         | cscli                                       |
+| ---------------------------------- | -------------------------------------------- | ------------------------------------------- |
+| `GET /health`                      | —                                            | none (no authentication, for health checks) |
+| `GET /v1/info`                     | —                                            | `cscli version`                             |
+| `POST /v1/allowlists`              | `{ name, description? }`                     | `cscli allowlists create`                   |
+| `POST /v1/allowlists/:name/add`    | `{ values[], expirationSeconds?, comment? }` | `cscli allowlists add`                      |
+| `POST /v1/allowlists/:name/remove` | `{ values[] }`                               | `cscli allowlists remove`                   |
 
 Every `/v1` route needs `Authorization: Bearer <RELAY_TOKEN>`. Values must be IPs or CIDRs (at most 100 per request);
 an addition broader than /16 (IPv4) or /32 (IPv6) is refused. cscli runs without a shell, one call at a time, and its
@@ -23,15 +23,15 @@ output is only written to the relay logs: HiPe gets an error code (`allowlist_no
 
 ## Configuration
 
-| Variable | Default | Meaning |
-|---|---|---|
-| `RELAY_TOKEN` / `RELAY_TOKEN_FILE` | — (required) | Shared secret, 32 characters at least. Put the same value in the HiPe instance. |
-| `RELAY_ALLOWED_LISTS` | every list | Comma-separated allowlists the relay may create or change, e.g. `hipe-whitelist`. Recommended. Names: letters, digits, `.`, `_`, `-`, starting with a letter or a digit, 64 characters at most. |
-| `RELAY_PORT` | `8090` | Listening port. |
-| `RELAY_LISTEN` | `0.0.0.0` | Listening address. |
-| `RELAY_TLS_CERT_FILE`, `RELAY_TLS_KEY_FILE` | — | Serve HTTPS. Without them the relay speaks plain HTTP: keep it on a private network. |
-| `CSCLI_PATH` | `cscli` | cscli binary. |
-| `CSCLI_CONFIG` | cscli default | CrowdSec configuration file (`/etc/crowdsec/config.yaml`). |
+| Variable                                    | Default       | Meaning                                                                                                                                                                                         |
+| ------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RELAY_TOKEN` / `RELAY_TOKEN_FILE`          | — (required)  | Shared secret, 32 characters at least. Put the same value in the HiPe instance.                                                                                                                 |
+| `RELAY_ALLOWED_LISTS`                       | every list    | Comma-separated allowlists the relay may create or change, e.g. `hipe-whitelist`. Recommended. Names: letters, digits, `.`, `_`, `-`, starting with a letter or a digit, 64 characters at most. |
+| `RELAY_PORT`                                | `8090`        | Listening port.                                                                                                                                                                                 |
+| `RELAY_LISTEN`                              | `0.0.0.0`     | Listening address.                                                                                                                                                                              |
+| `RELAY_TLS_CERT_FILE`, `RELAY_TLS_KEY_FILE` | —             | Serve HTTPS. Without them the relay speaks plain HTTP: keep it on a private network.                                                                                                            |
+| `CSCLI_PATH`                                | `cscli`       | cscli binary.                                                                                                                                                                                   |
+| `CSCLI_CONFIG`                              | cscli default | CrowdSec configuration file (`/etc/crowdsec/config.yaml`).                                                                                                                                      |
 
 Generate a token with `openssl rand -hex 32`.
 
@@ -54,7 +54,7 @@ services:
 
   hipe-crowdsec-relay:
     build:
-      context: ./crowdsec-relay            # or the published image
+      context: ./crowdsec-relay # or the published image
       args:
         CROWDSEC_VERSION: v1.8.2
     restart: unless-stopped
@@ -66,7 +66,7 @@ services:
       - crowdsec-config:/etc/crowdsec
       - crowdsec-data:/var/lib/crowdsec/data
     ports:
-      - "8090:8090"                        # reachable by HiPe only (firewall, private network)
+      - "8090:8090" # reachable by HiPe only (firewall, private network)
     depends_on: [crowdsec]
 
 secrets:

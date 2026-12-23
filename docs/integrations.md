@@ -3,13 +3,13 @@
 Machines talk to HiPe with **API credentials**, created by an administrator on the Access page. A credential is a
 token (`hipe_…`, shown once; HiPe only stores its SHA-256 hash) with one or more scopes:
 
-| Scope | Grants |
-|---|---|
-| `ips:read` | read IP entries and their history (includes `lookup`) |
-| `ips:write` | create, change and delete IP entries |
-| `lookup` | check one address |
-| `feed:read` | download the firewall feed |
-| `metrics:scrape` | scrape the Prometheus endpoint |
+| Scope            | Grants                                                |
+| ---------------- | ----------------------------------------------------- |
+| `ips:read`       | read IP entries and their history (includes `lookup`) |
+| `ips:write`      | create, change and delete IP entries                  |
+| `lookup`         | check one address                                     |
+| `feed:read`      | download the firewall feed                            |
+| `metrics:scrape` | scrape the Prometheus endpoint                        |
 
 A credential can expire and can be revoked at any time (effective immediately). Its name appears in the history of
 the entries it changes. It is sent as `Authorization: Bearer <token>`, as `x-api-key: <token>`, or as the password of
@@ -142,12 +142,12 @@ several sources are enabled and disagree on an address, each one gives its **poi
 country with the most points wins; a tie goes to the first source in the order IPinfo, IPLocate, IP2Location,
 registries. A source that says nothing about an address does not vote.
 
-| Source | Points (default) | Places addresses | Refreshed | Account |
-|---|---|---|---|---|
-| IPinfo Lite | 5 | where used | daily | free, token |
-| IPLocate | 4 | where used | daily | none |
-| IP2Location LITE DB1 | 3 | where used (to the /24) | monthly | free, token |
-| Registries (RIR) | 2 | where registered | daily | none |
+| Source               | Points (default) | Places addresses        | Refreshed | Account     |
+| -------------------- | ---------------- | ----------------------- | --------- | ----------- |
+| IPinfo Lite          | 5                | where used              | daily     | free, token |
+| IPLocate             | 4                | where used              | daily     | none        |
+| IP2Location LITE DB1 | 3                | where used (to the /24) | monthly   | free, token |
+| Registries (RIR)     | 2                | where registered        | daily     | none        |
 
 With these defaults, two sources that agree outweigh any single one, except IPinfo against IP2Location and the
 registries (5 against 5: IPinfo wins the tie). Points go from 1 to 10 (Sources › Overview and points, or
@@ -170,11 +170,11 @@ lists are rebuilt. It runs under the GeoIP job's lock (`409 job.already_running`
 To stay within what providers allow, the server refuses (`429 geoip.refresh_too_soon`, with `retryAt`) a refresh that
 comes too soon; the button shows when it is possible again:
 
-| File | Pause between two refreshes | Quota (scheduled and manual downloads) | Provider's limit |
-|---|---|---|---|
-| Registries, IPLocate | 10 min | — | — |
-| IPinfo | 30 min | 8 downloads in 24 h | 10 downloads a day |
-| IP2Location | 24 h | 3 downloads in 30 days | one download a month asked |
+| File                 | Pause between two refreshes | Quota (scheduled and manual downloads) | Provider's limit           |
+| -------------------- | --------------------------- | -------------------------------------- | -------------------------- |
+| Registries, IPLocate | 10 min                      | —                                      | —                          |
+| IPinfo               | 30 min                      | 8 downloads in 24 h                    | 10 downloads a day         |
+| IP2Location          | 24 h                        | 3 downloads in 30 days                 | one download a month asked |
 
 IPinfo and IP2Location are highlighted, and ask for a confirmation showing the downloads already used. API:
 `POST /api/v1/geoip/files/{file}/refresh` (`afrinic`, `apnic`, `arin`, `lacnic`, `ripencc`, `ipinfo`, `iplocate`,
@@ -198,7 +198,7 @@ downloads a day). Disabling or removing the add-on goes back to the registries a
 IPinfo Lite is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): lists built with it
 answer with `X-HiPe-GeoIP-Attribution: IP address data is powered by IPinfo…` (and `X-HiPe-GeoIP-Sources:
 ipinfo,rir`), and the GeoIP lists page shows the attribution. Lists you pass on to others stay under that licence.
-The same goes for IPLocate and IP2Location below (their notices are joined by ` | ` in the header).
+The same goes for IPLocate and IP2Location below (their notices are joined by `|` in the header).
 
 ### IP2Location add-on (optional)
 
@@ -231,7 +231,14 @@ curl -H "Authorization: Bearer $TOKEN" https://hipe.example.org/api/v1/ips/looku
 ```
 
 ```json
-{ "success": true, "data": { "ip": "198.51.100.7", "matched": true, "entry": { "cidr": "198.51.100.0/24", "list": "blacklist", "...": "..." } } }
+{
+  "success": true,
+  "data": {
+    "ip": "198.51.100.7",
+    "matched": true,
+    "entry": { "cidr": "198.51.100.0/24", "list": "blacklist", "...": "..." }
+  }
+}
 ```
 
 Scripts that maintain entries use `POST/PUT/DELETE /api/v1/ips` with an `ips:write` credential; see the
