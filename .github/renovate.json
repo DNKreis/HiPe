@@ -6,6 +6,8 @@
   "minimumReleaseAge": "3 days",
   "labels": ["dependencies"],
   "rangeStrategy": "bump",
+  "constraints": { "npm": "^11" },
+  "ignorePaths": ["**/node_modules/**"],
   "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
   "customManagers": [
     {

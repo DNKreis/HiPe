@@ -8,7 +8,7 @@ export default async function setup() {
   if (process.env.TEST_MONGO_URI) return;
 
   const [mongo, redis] = await Promise.all([
-    new MongoDBContainer('mongo:8.0').start(),
+    new MongoDBContainer('mongo:9.0').start(),
     new RedisContainer('redis:8.10-alpine').start(),
   ]);
 

@@ -45,7 +45,7 @@ jobs:
           node-version: 26.15.1
           cache: npm
       - run: npm ci
-      # Testcontainers starts throwaway mongo:8.0 and redis:8.10-alpine containers on the runner's Docker.
+      # Testcontainers starts throwaway mongo:9.0 and redis:8.10-alpine containers on the runner's Docker.
       - name: Integration tests
         run: npm run test:integration
 

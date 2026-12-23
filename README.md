@@ -52,7 +52,7 @@ Open http://localhost:3000 and create the first administrator. For anything beyo
 proxy in front and set `HIPE_PUBLIC_URL` and `HIPE_TRUSTED_PROXIES`.
 
 The image is `ghcr.io/dnkreis/hipe` (amd64 and arm64). It runs as a non-root user, listens on port 3000 (UI and API)
-and 9102 (Prometheus, when enabled), and needs MongoDB 8 and Redis 8.
+and 9102 (Prometheus, when enabled), and needs MongoDB 8 or 9 and Redis 8.
 
 ## Documentation
 
