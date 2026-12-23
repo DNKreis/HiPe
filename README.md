@@ -18,7 +18,7 @@ connectors that fill the lists for you.
   - lookup API for scripts and applications;
   - Prometheus metrics on a separate port.
 - **Connectors**
-  - public threat feeds (Feodo Tracker, URLhaus, Blocklist.de, FireHOL, Emerging Threats, Spamhaus DROP, or your own),
+  - public threat feeds (Blocklist.de, FireHOL, Emerging Threats, AbuseIPDB, CINS Army, Spamhaus DROP, or your own),
     picked from a versioned catalog ([hipe-threat-feeds](https://github.com/DNKreis/hipe-threat-feeds), a bundled copy,
     or your own file or URL) and synchronised on a schedule;
   - GeoIP lists: CIDRs by country, unions and exclusions (`FR+BE+NL`, `ALL-RU-CN`) and groups, from the five

@@ -267,8 +267,8 @@ Main series: `hipe_ip_entries{list,version}`, `hipe_forward_auth_decisions_total
 ## Threat feeds
 
 The Threat feeds page lists the public sources HiPe synchronises. A new installation has none: the setup screen offers
-to add the recommended ones, and the **Catalog** button adds them later (Feodo Tracker, URLhaus, Blocklist.de, FireHOL
-level 1, Emerging Threats, Spamhaus DROP in the bundled catalog). The catalog can be replaced by your own file or
+to add the recommended ones, and the **Catalog** button adds them later (Blocklist.de, FireHOL level 1,
+Emerging Threats, CINS Army, Spamhaus DROP, Tor exit nodes… in the bundled catalog). The catalog can be replaced by your own file or
 downloaded from a URL, see [configuration](configuration.md#threat-feed-catalog). Add your own sources in `plain`
 format (one IP or CIDR per line, with a comment prefix) or `urlHost` format (one URL per line, only literal IP hosts
 are kept, names are never resolved). Each source sets the list and the category of the entries it creates.
