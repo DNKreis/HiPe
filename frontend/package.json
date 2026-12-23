@@ -23,7 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "flag-icons": "7.9.0",
-    "i18next": "^27.2.15",
+    "i18next": "^27.2.16",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
