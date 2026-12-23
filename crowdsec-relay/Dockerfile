@@ -4,7 +4,7 @@
 #
 # CROWDSEC_VERSION must match the LAPI: cscli writes to the database directly, with the schema of its own version.
 
-ARG CROWDSEC_VERSION=v1.8.2
+ARG CROWDSEC_VERSION=v1.8.3
 FROM crowdsecurity/crowdsec:${CROWDSEC_VERSION}
 
 RUN apk add --no-cache nodejs
