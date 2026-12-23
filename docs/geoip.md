@@ -19,12 +19,12 @@ for that, so the design generates lists from the public registry data.
 The delegation files published daily by the five Regional Internet Registries (RIRs): RIPE NCC, ARIN, APNIC, LACNIC
 and AFRINIC (`delegated-<rir>-extended-latest`). They are the primary, official source: free, no account, no key.
 
-| Source | Reliability | Cost / constraint | Decision |
-|---|---|---|---|
-| RIR `delegated-*-extended` files | Primary, official | Free, no account, daily | **Chosen** |
-| DB-IP Lite Country | Good | Free, CC BY 4.0 (attribution required), monthly | Optional fallback |
-| MaxMind GeoLite2 | Good | Account and licence key, restrictive EULA | Rejected |
-| Third-party GitHub repositories, ipdeny.com | Derived from RIRs | Third party | Rejected |
+| Source                                      | Reliability       | Cost / constraint                               | Decision          |
+| ------------------------------------------- | ----------------- | ----------------------------------------------- | ----------------- |
+| RIR `delegated-*-extended` files            | Primary, official | Free, no account, daily                         | **Chosen**        |
+| DB-IP Lite Country                          | Good              | Free, CC BY 4.0 (attribution required), monthly | Optional fallback |
+| MaxMind GeoLite2                            | Good              | Account and licence key, restrictive EULA       | Rejected          |
+| Third-party GitHub repositories, ipdeny.com | Derived from RIRs | Third party                                     | Rejected          |
 
 Limit: RIR data gives the country a block is **registered** in, not where the host physically is. This is enough for
 country filtering and as precise as free country-level databases.
@@ -81,7 +81,6 @@ CIDR (a globe when a CIDR spans several countries), from an in-memory index buil
 sorted range starts and ends per IP version (IPv6 on its first 64 bits), binary search, about 25 MB with IPinfo. API
 rows carry `geo: { country, mixed }` (null without GeoIP data). Flags are the flag-icons SVG files (MIT), one asset per
 country, fetched only when shown.
-
 
 Allow or deny in forward authentication by client country. This needs an IP → country lookup: a sorted
 `Uint32Array` of range starts for IPv4 (and an equivalent for IPv6) built at startup and searched by binary search,

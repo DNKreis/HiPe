@@ -76,12 +76,12 @@ npm run dev:backend                                    # API on http://localhost
 npm run dev:frontend                                   # UI on http://localhost:5173, /api proxied to the backend
 ```
 
-| Command | What it does |
-|---|---|
-| `npm test` | every test (the integration tests start throwaway MongoDB and Redis containers) |
-| `npm run test:unit` | tests that need no service |
-| `npm run typecheck` | TypeScript, every workspace |
-| `npm run check` | Biome lint and format check (`check:fix` to apply) |
+| Command             | What it does                                                                    |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `npm test`          | every test (the integration tests start throwaway MongoDB and Redis containers) |
+| `npm run test:unit` | tests that need no service                                                      |
+| `npm run typecheck` | TypeScript, every workspace                                                     |
+| `npm run check`     | Biome lint and format check (`check:fix` to apply)                              |
 
 The repository is an npm workspace: `backend/` (Express API), `frontend/` (React UI), `shared/` (types, zod schemas
 and IP utilities used by both). Continuous integration runs the same checks, builds the image and checks that it

@@ -6,17 +6,17 @@ Run on 2026-10-12 against a **CrowdSec v1.8.1** LAPI (`crowdsecurity/crowdsec:la
 
 ## Summary
 
-| Need | Result |
-|---|---|
-| Reachability | ✅ `GET /health` → `200 {"status":"up"}` |
-| Bouncer authentication | ✅ `X-Api-Key` header; `403 {"message":"access forbidden"}` when invalid |
-| Machine authentication | ✅ `POST /v1/watchers/login` → `200` + JWT (**valid 1 h**); `401` on wrong credentials |
-| Decision stream (B) | ✅ `GET /v1/decisions/stream?startup=true|false` with the bouncer key, `new`/`deleted` deltas |
-| Creating a ban (C) | ✅ `POST /v1/alerts` (machine JWT) with `decisions[]` |
-| Deleting a decision (C) | ✅ `DELETE /v1/decisions?ip=…` and `DELETE /v1/decisions/{id}` (machine JWT); refused with a bouncer key (401) |
-| **Reading** allowlists | ✅ `GET /v1/allowlists`, `GET /v1/allowlists/{name}?with_content=true`, `GET /v1/allowlists/check/{ip}` (machine JWT) |
-| **Writing** allowlists (A) | ❌ **no REST endpoint**: create/add/remove/delete go through `cscli` with **direct database access** |
-| Allowlist applied to pushed decisions | ⚠️ **no**: a ban pushed through `POST /v1/alerts` on an allowlisted IP is created anyway |
+| Need                                  | Result                                                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Reachability                          | ✅ `GET /health` → `200 {"status":"up"}`                                                                              |
+| Bouncer authentication                | ✅ `X-Api-Key` header; `403 {"message":"access forbidden"}` when invalid                                              |
+| Machine authentication                | ✅ `POST /v1/watchers/login` → `200` + JWT (**valid 1 h**); `401` on wrong credentials                                |
+| Decision stream (B)                   | ✅ `GET /v1/decisions/stream?startup=true                                                                             | false`with the bouncer key,`new`/`deleted` deltas |
+| Creating a ban (C)                    | ✅ `POST /v1/alerts` (machine JWT) with `decisions[]`                                                                 |
+| Deleting a decision (C)               | ✅ `DELETE /v1/decisions?ip=…` and `DELETE /v1/decisions/{id}` (machine JWT); refused with a bouncer key (401)        |
+| **Reading** allowlists                | ✅ `GET /v1/allowlists`, `GET /v1/allowlists/{name}?with_content=true`, `GET /v1/allowlists/check/{ip}` (machine JWT) |
+| **Writing** allowlists (A)            | ❌ **no REST endpoint**: create/add/remove/delete go through `cscli` with **direct database access**                  |
+| Allowlist applied to pushed decisions | ⚠️ **no**: a ban pushed through `POST /v1/alerts` on an allowlisted IP is created anyway                              |
 
 ## Main consequence for (A)
 

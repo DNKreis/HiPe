@@ -18,29 +18,29 @@ HiPe is one Node.js process that serves an Express API and the built React UI on
 
 ## Repository
 
-| Path | Contents |
-|---|---|
-| `backend/` | API and jobs. Node.js 26 runs the TypeScript sources directly (type stripping, ESM): no build step. |
-| `frontend/` | React 19 UI, built by Vite and served by the backend. |
-| `shared/` | Constants, zod schemas, settings registry, IP utilities: imported by both sides as `@hipe/shared`. |
+| Path              | Contents                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `backend/`        | API and jobs. Node.js 26 runs the TypeScript sources directly (type stripping, ESM): no build step.                             |
+| `frontend/`       | React 19 UI, built by Vite and served by the backend.                                                                           |
+| `shared/`         | Constants, zod schemas, settings registry, IP utilities: imported by both sides as `@hipe/shared`.                              |
 | `crowdsec-relay/` | Optional relay deployed next to a CrowdSec LAPI: writes allowlists through `cscli` (the LAPI cannot). Own image, no dependency. |
-| `infra/` | Docker Compose files and the environment example. |
-| `Dockerfile` | Builds the UI, installs production dependencies, runs the backend as the `node` user. |
+| `infra/`          | Docker Compose files and the environment example.                                                                               |
+| `Dockerfile`      | Builds the UI, installs production dependencies, runs the backend as the `node` user.                                           |
 
 ### Backend
 
-| Directory | Role |
-|---|---|
-| `server.ts`, `start.ts` | Validate the configuration, connect, run migrations, start the server, jobs and workers; graceful shutdown. |
-| `config/` | Environment (`env.ts`, the only reader of `process.env`), logger, Redis client, metric definitions. |
-| `http/` | `ApiRouter` (route declarations with schemas and permissions), OpenAPI generation, static UI serving. |
-| `routes/` | One file per area: declares its routes, validates through the shared schemas, calls services. |
-| `services/` | Domain logic: IP entries, bulk operations, supernetting, threat feeds, GeoIP lists, CrowdSec, settings, audit, vault. |
-| `auth/` | Actors, sessions, passwords (argon2id), OpenID Connect, proxy headers, role mapping, login throttling. |
-| `middleware/` | Authentication and permission checks, client IP from trusted proxies, rate limits. |
-| `models/` | Mongoose models. |
-| `scheduler/`, `jobs/` | Cron scheduler with Redis locks; the job definitions. |
-| `migrations/` | Data migrations, applied once at startup. |
+| Directory               | Role                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `server.ts`, `start.ts` | Validate the configuration, connect, run migrations, start the server, jobs and workers; graceful shutdown.           |
+| `config/`               | Environment (`env.ts`, the only reader of `process.env`), logger, Redis client, metric definitions.                   |
+| `http/`                 | `ApiRouter` (route declarations with schemas and permissions), OpenAPI generation, static UI serving.                 |
+| `routes/`               | One file per area: declares its routes, validates through the shared schemas, calls services.                         |
+| `services/`             | Domain logic: IP entries, bulk operations, supernetting, threat feeds, GeoIP lists, CrowdSec, settings, audit, vault. |
+| `auth/`                 | Actors, sessions, passwords (argon2id), OpenID Connect, proxy headers, role mapping, login throttling.                |
+| `middleware/`           | Authentication and permission checks, client IP from trusted proxies, rate limits.                                    |
+| `models/`               | Mongoose models.                                                                                                      |
+| `scheduler/`, `jobs/`   | Cron scheduler with Redis locks; the job definitions.                                                                 |
+| `migrations/`           | Data migrations, applied once at startup.                                                                             |
 
 ### Frontend
 
@@ -91,13 +91,13 @@ API credentials and the root key are compared in constant time; only hashes of c
 
 ## Jobs
 
-| Job | Default schedule | What it does |
-|---|---|---|
-| Supernetting | daily 03:00 | Merges active entries of the same list and IP version that exactly fill a parent block (never a partial merge that would widen coverage). Skips RFC 1918 ranges and connector entries. Threat feed entries are merged within their own feed only: the parent stays an entry of that feed and its synchronisation keeps refreshing it. The parent is created before the children are deleted, so coverage never drops. |
-| Threat feeds | every 6 hours | Fetches each active source, creates missing entries, refreshes the expiry of those still listed. |
-| Retention | daily 04:00 | Deletes history, audit events and job reports older than their retention period. |
-| GeoIP lists | off (opt-in) | Downloads the five RIR delegation files (skipped when their MD5 is unchanged), rebuilds one document per country as a new generation, then switches to it: readers never see a partial dataset. Never touches IP entries. |
-| CrowdSec | continuous | One worker per active instance polls the decision stream (deltas), with a periodic full reconciliation. |
+| Job          | Default schedule | What it does                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supernetting | daily 03:00      | Merges active entries of the same list and IP version that exactly fill a parent block (never a partial merge that would widen coverage). Skips RFC 1918 ranges and connector entries. Threat feed entries are merged within their own feed only: the parent stays an entry of that feed and its synchronisation keeps refreshing it. The parent is created before the children are deleted, so coverage never drops. |
+| Threat feeds | every 6 hours    | Fetches each active source, creates missing entries, refreshes the expiry of those still listed.                                                                                                                                                                                                                                                                                                                      |
+| Retention    | daily 04:00      | Deletes history, audit events and job reports older than their retention period.                                                                                                                                                                                                                                                                                                                                      |
+| GeoIP lists  | off (opt-in)     | Downloads the five RIR delegation files (skipped when their MD5 is unchanged), rebuilds one document per country as a new generation, then switches to it: readers never see a partial dataset. Never touches IP entries.                                                                                                                                                                                             |
+| CrowdSec     | continuous       | One worker per active instance polls the decision stream (deltas), with a periodic full reconciliation.                                                                                                                                                                                                                                                                                                               |
 
 Each run writes a report (outcome, figures, detailed lines) shown in the Audit journal page, and updates the job
 metrics.
