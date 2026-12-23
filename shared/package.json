@@ -1,6 +1,6 @@
 {
   "name": "@hipe/shared",
-  "version": "2.13.1",
+  "version": "2.14.0",
   "private": true,
   "dependencies": {
     "ip-num": "^1.6.3",
