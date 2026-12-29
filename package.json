@@ -27,9 +27,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
-    "@testcontainers/mongodb": "12.2.3",
-    "@testcontainers/redis": "12.2.3",
-    "testcontainers": "12.2.3",
+    "@testcontainers/mongodb": "12.2.4",
+    "@testcontainers/redis": "12.2.4",
+    "testcontainers": "12.2.4",
     "vitest": "5.1.2"
   }
 }
