@@ -9,7 +9,7 @@ export default async function setup() {
 
   const [mongo, redis] = await Promise.all([
     new MongoDBContainer('mongo:9.0').start(),
-    new RedisContainer('redis:8.10-alpine').start(),
+    new RedisContainer('redis:8.12-alpine').start(),
   ]);
 
   // The Mongo container runs as a single-node replica set: connect to it directly.
